@@ -1,0 +1,8 @@
+﻿Sector,Actividad específica,COD,TSS,N,P,E.COLI,COD-TSS,COD-N,COD-P,COD-ECOLI,TSS-N,TSS-P,TSS-E.COLI,N-P,N-E.COLI,P-E.COLI,Referencias
+Alimentos,Procesamiento de alimentos,✓,✓,✓,✓,✓,D,—,—,D,—,—,—,—,—,—,"Asgharnejad et al., 2021; Melchiors et al., 2023; Jachimowicz et al., 2020; Ghimpusan et al.; Pan et al., 2022; Dang et al., 2025"
+Textil,Industria textil,✓,✓,✓,✓,—,D,—,—,—,—,—,—,—,—,—,"Bisschops & Spanjers, 2003; Wang et al.; Cinperi et al., 2019; Hernández et al., 2022; Mhamdi et al., 2016; Yahaya et al., 2022; Dhaouefi et al., 2018"
+Agricultura,Actividades agrícolas,✓,✓,✓,✓,—,—,—,—,—,—,—,—,D,—,—,"Xia et al., 2020; Martín et al., 2026; Hsu et al., 2022; Wang et al., 2018; Khalil et al., 2023; Vymazal et al., 2018; Buckerfield et al., 2020; Ibrahim et al., 2026"
+Servicios de salud,Servicios de salud / aguas residuales hospitalarias,✓,✓,✓,✓,✓,D,—,—,D,—,—,—,—,—,—,"Khan et al., 2021; Fatimazahra et al., 2023; Dewi et al., 2022; Lin et al., 2026"
+Ganadería/pecuario,Actividades pecuarias / aguas residuales de ganado,—,✓,✓,✓,✓,—,—,—,—,—,—,—,—,—,—,"Wu et al., 2024"
+Mataderos,Mataderos / procesamiento de carne,✓,✓,✓,✓,✓,D,—,—,D,—,—,—,—,—,—,"Ng et al., 2022; Mkilima et al., 2024; Elsaidy et al., 2022"
+Manejo de residuos,Rellenos sanitarios / lixiviados,✓,✓,✓,✓,✓,D,D,D,D,D,D,D,D,D,D,"Abdel-Shafy et al., 2024; Maal-Bared et al., 2022; Sackey & Meizah, 2015; Baettker et al., 2020"

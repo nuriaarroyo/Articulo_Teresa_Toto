@@ -1,0 +1,5 @@
+Filters found in 6_INVENTARIO_PTARI_2019_-RIO_ALTO_ATOYAC.xlsx
+
+[merge_usuarios_ptar]  full: 220 rows, filtered: 16 rows
+  Sheet filter on range A1:O220:
+    Column A (CONSECUTIVO): show only: '110', '120', '126', '133', '141', '156', '163', '185', '186', '193', '194', '3', '60', '63', '66'

@@ -1,0 +1,7 @@
+﻿Proceso,Categoría,COD,TSS,N,P,E. coli
+Tamizado (screening),Físico,—,✓,—,—,—
+Flotación DAF,Físico,—,✓,—,—,—
+Tratamiento biológico: lodos activados aeróbicos,Biológico,✓,—,—,—,—
+AOP,Oxidación avanzada,✓,—,—,—,—
+MBR,Membranas/biológico,✓,✓*,✓,✓,—
+Ozonización,Oxidación avanzada/desinfección,✓,—,—,—,✓

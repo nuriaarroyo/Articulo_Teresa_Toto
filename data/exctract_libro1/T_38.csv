@@ -1,0 +1,14 @@
+﻿Proceso,COD,TSS,N,P,E. coli
+Cloración,—,—,—,—,✓
+Ozono,—,—,—,—,—
+UV,—,—,—,—,✓
+Electroquímica,—,—,—,—,—
+Nanomateriales,—,—,—,—,✓
+Filtración por membrana NF/RO,—,—,—,—,—
+Adsorción,—,—,—,—,—
+AOP,—,—,—,—,—
+Aireación por microburbujas,✓,—,—,—,✓*
+Coagulación-floculación / electrocoagulación,✓,✓,—,—,✓
+Lodos activados,✓,—,✓,✓,—
+Humedales construidos,—,—,—,—,✓*
+MBR,✓,—,✓,—,✓

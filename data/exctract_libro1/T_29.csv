@@ -1,0 +1,7 @@
+﻿Proceso,Categoría,COD,TSS,N,P,E. coli
+Fotocatálisis (PA/PE),Fisicoquímico,—,—,—,—,—
+Biodegradación (BC1/BC2),Biológico,—,—,—,—,—
+PA + BC1,Híbrido,✓,✓,—,—,—
+PE + BC1,Híbrido,✓,✓,—,—,—
+PA + BC2,Híbrido,✓,✓,—,—,—
+PE + BC2,Híbrido,✓,✓,—,—,—

@@ -1,0 +1,29 @@
+﻿DESCRIPCIÓN DE LOS CAMPOS DEL INVENTARIO,,,,
+CAMPO,DESCRIPCION,TIPO,UNIDADES,
+ESTADO,Nombre de entidad federativa de acuerdo a INEGI,Texto,No aplica,
+REGIÓN HIDROLÓGICO-ADMINISTRATIVA,Nombre de Región Hidrológico-Administrativa,Texto,No aplica,
+MUNICIPIO,Nombre de municipio de acuerdo a INEGI,Texto,No aplica,
+LOCALIDAD,Nombre de localidad de acuerdo a INEGI,Texto,No aplica,
+NOMBRE DEL USUARIO,"Nombre o razón social de la persona física o moral, respectivamente, que
+opera la planta de tratamiento de aguas residuales",Texto,No aplica,
+TIPO DE INDUSTRIA O GIRO,"Principal actividad económica de acuerdo a SCIAN, que realiza la persona física o moral que genera la descarga de aguas residuales que recibe la
+planta de tratamiento",Texto,No aplica,
+PROCEDENCIA DE LA DESCARGA,"Nombre de la(s) actividad(es) que genera(n) la descarga de aguas residuales
+que recibe la planta de tratamiento",Texto,No aplica,
+No. DE PLANTAS,"Número de orden que corresponde a esa planta de tratamiento de aguas
+residuales, cuando el usuario tiene más de una",Numérico,No aplica,
+No. PLANTAS EN OPERACIÓN,"Número de orden que corresponde a esa planta de tratamiento de aguas
+residuales, cuando el usuario tiene y opera más de una",Numérico,No aplica,
+GASTO INSTALADO,"Volumen de agua residual por unidad de tiempo que la planta de
+tratamiento de aguas residuales tiene la capacidad de tratar",Numérico,litros por segundo (l/s),
+GASTO DE OPERACIÓN,"Volumen de agua residual por unidad de tiempo que la planta de
+tratamiento de aguas residuales trata",Numérico,litros por segundo (l/s),
+NIVEL DE TRATAMIENTO,"Grado de tratamiento que reciben las aguas residuales; distingue tres niveles: PRIMARIO (para el nivel básico), SECUNDARIO (para el nivel moderado), TERCIARIO (para el nivel avanzado), así como una categoría
+adicional para los casos NO ESPECIFICADOS",Numérico,No aplica,
+PROCESO DE TRATAMIENTO,Nombre del (los) proceso(s) de tratamiento que reciben las aguas residuales,Texto,No aplica,
+CUERPO RECEPTOR O REÚSO,"Nombre de cuerpo receptor en el que se depositan las aguas residuales tratadas o del reúso que se reciben (cuando no son depositadas a un cuerpo
+receptor)",Texto,No aplica,
+LONGITUD,"Medida de los grados, expresados en forma decimal, de la longitud correspondiente al sitio donde se ubica la planta de tratamiento de aguas
+residuales",Numérico,grados sexagesimales (°),
+LATITUD,"Medida de los grados, expresados en forma decimal, de la latitud
+correspondiente al sitio donde se ubica la planta de tratamiento de aguas residuales",Numérico,grados sexagesimales (°),

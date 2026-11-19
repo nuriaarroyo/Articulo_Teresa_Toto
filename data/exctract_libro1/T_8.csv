@@ -1,0 +1,11 @@
+﻿Proceso,COD,TSS,N,P,E. coli,Decisión
+Sedimentación,—,✓,—,—,—,Conservar
+Floculación,—,✓,—,—,—,Conservar
+Coagulación,—,✓,—,—,—,Conservar
+Flotación,—,✓,—,—,—,Conservar
+Lodos activados,△,—,—,—,—,Conservar como evidencia general
+MBR,△,—,—,—,—,Conservar como evidencia general
+Carbón activado,—,—,—,—,—,—
+Ozonización,△,—,—,—,—,Conservar como tratamiento avanzado
+UV,—,—,—,—,△,"Conservar para desinfección, no como evidencia específica de E. coli"
+AOPs / foto-Fenton,△,—,—,—,△,Conservar como tratamiento avanzado

@@ -1,0 +1,15 @@
+﻿Proceso,COD,TSS,N,P,E. coli,Decisión
+SBR combinado con aguas residuales,✓,—,✓*,—,—,Conservar
+SBR anaerobio–aerobio,✓,—,✓*,✓*,—,Conservar
+Recirculación de lixiviados,✓,—,—,—,—,Conservar
+Lagunas aireadas + humedales construidos,—,—,✓,✓,—,Conservar
+Filtros percoladores,—,—,✓*,—,—,Conservar
+MBBR,✓,—,✓*,—,—,Conservar
+UASB,✓,—,—,—,—,Conservar
+Filtros anaerobios / reactores híbridos,✓,—,—,—,—,Conservar
+DAF + coagulación,✓,✓*,✓*,—,—,Conservar
+Coagulación–floculación,✓,—,—,—,—,Conservar
+Carbón activado,✓,—,—,—,—,Conservar
+Oxidación química,✓,—,—,—,—,Conservar
+Stripping de amoníaco,—,—,✓*,—,—,Conservar
+"Membranas (MBR, MF, UF, NF, RO)",✓,✓,✓*,—,—,Conservar

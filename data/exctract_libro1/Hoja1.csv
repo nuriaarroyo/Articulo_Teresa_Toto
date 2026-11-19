@@ -1,0 +1,9 @@
+﻿Script,Objetivo,Producto principal,Figura/Tabla del artículo
+Script 01,Preparación de la base de datos,Base integrada,No se reporta
+Script 02,Selección de contaminantes prioritarios,Tabla de frecuencia de excedencia,Apoya Materiales y Métodos (puede ir como material suplementario o una tabla en Resultados si decides incluirla)
+Script 03,Tendencias temporales,Gráficas de tendencias por estación y temporada,Figura 3
+Script 04,Clusters espaciales,Mapa de clusters,Figura 4 (propuesta)
+Script 05,Probabilidades conjuntas,Tablas y mapas de probabilidades,Figuras siguientes
+Script 06,Actividades antropogénicas (DENUE),Tablas y mapas,Figuras siguientes
+Script 07,PTAR,Mapas,Figuras siguientes
+Script 08,Hotspots,Mapa final integrado,Última figura

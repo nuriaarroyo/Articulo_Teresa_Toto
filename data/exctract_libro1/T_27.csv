@@ -1,0 +1,5 @@
+﻿Proceso,Categoría,COD,TSS,N,P,E. coli
+MBR,Membranas / biológico,✓,✓,✓,✓,—
+MBR + NF,Membranas / híbrido,✓,—,✓,—,—
+MBR + BWRO,Membranas / híbrido,✓,—,✓,—,—
+UV,Desinfección,—,—,—,—,—

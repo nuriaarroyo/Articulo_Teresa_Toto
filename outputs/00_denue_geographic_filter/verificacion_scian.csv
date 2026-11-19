@@ -1,0 +1,45 @@
+﻿sector,scian,incluir_filtro_denue,n_descarga,n_en_cuenca,n_resultado,carpetas,estado
+Alimentos,311212,Sí,11,9,9,denue_alimentos,OK
+Alimentos,311213,Sí,1,1,1,denue_alimentos,OK
+Alimentos,311214,Sí,143,89,89,denue_alimentos,OK
+Alimentos,311230,Sí,2,1,1,denue_alimentos,OK
+Alimentos,311311,Sí,4,0,0,denue_alimentos,sin registros en la cuenca
+Alimentos,311319,Sí,2,0,0,denue_alimentos,sin registros en la cuenca
+Alimentos,311421,Sí,7,3,3,denue_alimentos,OK
+Alimentos,311422,Sí,48,17,17,denue_alimentos,OK
+Alimentos,311423,Sí,266,55,55,denue_alimentos,OK
+Alimentos,311511,Sí,8,6,6,denue_alimentos,OK
+Alimentos,311512,Sí,2,2,2,denue_alimentos,OK
+Alimentos,311513,Sí,457,268,268,denue_alimentos,OK
+Alimentos,311710,Sí,2,2,2,denue_alimentos,OK
+Alimentos,311813,Sí,88,47,47,denue_alimentos,OK
+Alimentos,311921,Sí,35,1,1,denue_alimentos,OK
+Alimentos,311922,Sí,73,14,14,denue_alimentos,OK
+Alimentos,311923,Sí,2,2,2,denue_alimentos,OK
+Alimentos,311924,Sí,2,1,1,denue_alimentos,OK
+Mataderos,311612,Sí,12,2,2,denue_alimentos,OK
+Mataderos,311613,Sí,89,41,41,denue_alimentos,OK
+Mataderos,311614,Sí,5,1,1,denue_alimentos,OK
+Textil,313111,Sí,2849,17,17,denue_textil,OK
+Textil,313112,Sí,65,53,53,denue_textil,OK
+Textil,313113,Sí,77,66,66,denue_textil,OK
+Textil,313210,Sí,211,193,193,denue_textil,OK
+Textil,313220,Sí,27,19,19,denue_textil,OK
+Textil,313240,Sí,40,20,20,denue_textil,OK
+Textil,313310,Sí,115,67,67,denue_textil,OK
+Textil,313320,Sí,6,5,5,denue_textil,OK
+Agricultura,115111,Sí,9,4,4,denue_agricultura_ganaderia,OK
+Agricultura,115113,Sí,159,4,4,denue_agricultura_ganaderia,OK
+Agricultura,115119,Sí,9,2,2,denue_agricultura_ganaderia,OK
+Ganadería/pecuario,115210,Sí,5,1,1,denue_agricultura_ganaderia,OK
+Servicios de salud,622111,Sí,120,75,75,denue_servivios_de_salud,OK
+Servicios de salud,622112,Sí,191,55,55,denue_servivios_de_salud,OK
+Servicios de salud,622211,Sí,7,6,6,denue_servivios_de_salud,OK
+Servicios de salud,622212,Sí,1,1,1,denue_servivios_de_salud,OK
+Servicios de salud,622311,Sí,42,26,26,denue_servivios_de_salud,OK
+Servicios de salud,622312,Sí,7,6,6,denue_servivios_de_salud,OK
+Manejo de residuos,562211,Sí,4,4,4,denue_manejo_de_residuos,OK
+Manejo de residuos,562221,Sí,2,2,2,denue_manejo_de_residuos,OK
+Servicios de salud,621511,No,1472,687,0,denue_servivios_de_salud,OK
+Servicios de salud,621512,No,4,3,0,denue_servivios_de_salud,OK
+Servicios de salud,623111,No,9,6,0,denue_servivios_de_salud,OK

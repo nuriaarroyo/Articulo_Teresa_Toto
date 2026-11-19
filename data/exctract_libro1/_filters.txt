@@ -1,0 +1,18 @@
+Filters found in Libro1.xlsx
+
+[Consolidado_Actividad_contamina]  full: 34 rows, filtered: 8 rows
+  Sheet filter on range A1:T34:
+    Column A (Sector): show only: 'Industria textil'
+
+[DENUE_consolidado]  full: 6668 rows, filtered: 5008 rows
+  Sheet filter on range A1:L6668:
+    Column J (Par de contaminantes): show only: 'COD–TSS'
+    Column L (Incluir): show only: 'si'
+
+[Matriz_brechas_actividad_PTAR]  full: 70 rows, filtered: 12 rows
+  Sheet filter on range A1:L70:
+    Column A (Sector): show only: 'Industria alimentaria'
+
+[Revisión_PTAR_2019]  full: 195 rows, filtered: 18 rows
+  Sheet filter on range A1:V195:
+    Column D (Sector): show only: 'Por confirmar'

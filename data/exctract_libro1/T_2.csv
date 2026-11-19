@@ -1,0 +1,12 @@
+﻿Proceso,COD,TSS,N,P,E. coli
+SBR,✓,✓,✓,✓,—
+Coagulación + flotación,✓,✓,—,—,—
+Sedimentación + flotación,✓,✓,—,—,—
+Tratamiento con algas,✓,—/✓*,✓,✓,—
+UASB,✓,—,—,—,—
+Lodos activados,✓,—,—/✓*,—/✓*,—
+MBR,✓,—,✓,—,—
+Fenton + coagulación,✓,✓,—,—,—
+Anaerobio + lodos activados,✓,✓,—,—,—
+Humedal construido,—,✓,✓,✓,—
+Membranas/RO,✓,✓,—/✓*,—/✓*,—

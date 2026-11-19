@@ -1,0 +1,9 @@
+﻿Proceso,COD,TSS,N,P,E. coli,Decisión
+Digestión anaerobia,✓,✓,✓*,✓*,✓*,Conservar
+Procesos anaerobio/aerobio combinados,✓,✓,✓,✓,✓*,Conservar
+MBR,✓,—,✓,—,—,Conservar
+Humedales construidos,✓,✓,✓,✓,—,Conservar
+Membranas (UF/NF/RO/MF),✓,✓,—,—,✓*,Conservar
+Coagulación/floculación,✓,✓,—,✓,✓*,Conservar
+AOPs,✓,✓,✓,✓,✓*,Conservar
+Procesos combinados,✓,✓,✓,✓,✓,Conservar

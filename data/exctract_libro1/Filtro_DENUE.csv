@@ -1,0 +1,45 @@
+﻿Sector,Actividad específica,Código SCIAN,Nombre de actividad DENUE,Par de contaminantes,Evidencia bibliográfica,Incluir,Control_codigo,Control_par,Control_evidencia,Control_duplicado
+Alimentos,Procesamiento de trigo/harinas,311212,Elaboración de harina de trigo,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de trigo/harinas,311213,Elaboración de harina de maíz,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de trigo/harinas,311214,Elaboración de harina de otros productos agrícolas,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de cereales,311230,Elaboración de cereales para el desayuno,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de azúcar,311311,Elaboración de azúcar de caña,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de azúcar,311319,Elaboración de otros azúcares,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de frutas y verduras,311421,Deshidratación de frutas y verduras,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de frutas y verduras,311422,Conservación de frutas y verduras por procesos distintos a congelación/deshidratación,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de alimentos preparados,311423,Conservación de guisos y otros alimentos preparados,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de lácteos,311511,Elaboración de leche líquida,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de lácteos,311512,"Elaboración de leche en polvo, condensada y evaporada",COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de lácteos,311513,Elaboración de derivados y fermentos lácteos,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de pescados y mariscos,311710,Preparación y envasado de pescados y mariscos,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de productos de panificación,311813,Elaboración de tortillas de harina de trigo,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de café,311921,Beneficio del café,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de café,311922,Elaboración de café tostado y molido,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de café,311923,Elaboración de café instantáneo,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Alimentos,Procesamiento de té,311924,Preparación y envasado de té,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Mataderos,"Procesamiento y conservación de carne de ganado, aves y otros animales",311612,"Procesamiento de carne de ganado, excepto aves de corral",COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Mataderos,Procesamiento y conservación de carne de aves de corral,311613,Procesamiento de carne de aves de corral,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Mataderos,Elaboración de productos cárnicos,311614,Elaboración de productos cárnicos,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Textil,Preparación e hilado de fibras textiles y fabricación de hilos,313111,Preparación e hilado de fibras textiles naturales,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Textil,Preparación e hilado de fibras textiles,313112,Preparación e hilado de fibras textiles naturales,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Textil,Preparación e hilado de fibras textiles,313113,Preparación e hilado de fibras textiles artificiales o sintéticas,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Textil,Fabricación de telas,313210,Fabricación de telas anchas de tejido de punto,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Textil,Fabricación de telas,313220,Fabricación de telas angostas de tejido de punto,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Textil,Fabricación de telas recubiertas,313240,Fabricación de telas recubiertas,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Textil,Acabado de productos textiles,313310,Acabado de productos textiles,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Textil,Fabricación de productos textiles,313320,"Fabricación de productos textiles, excepto prendas de vestir",COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Agricultura,Servicios de apoyo a la agricultura,115111,Servicios relacionados con la agricultura,N–P,Directa,Sí,OK,OK,OK,ÚNICO
+Agricultura,Servicios de fumigación agrícola,115113,Servicios de fumigación agrícola,N–P,Directa,Sí,OK,OK,OK,ÚNICO
+Agricultura,Otros servicios relacionados con la agricultura,115119,Otros servicios relacionados con la agricultura,N–P,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Consultorios y servicios de atención médica,621511,Consultorios de medicina general del sector privado,COD–TSS,Directa,No,OK,OK,OK,ÚNICO
+Servicios de salud,Consultorios de atención médica especializada,621512,Consultorios de medicina especializada del sector privado,COD–TSS,Directa,No,OK,OK,OK,ÚNICO
+Servicios de salud,Hospitales generales,622111,Hospitales generales del sector privado,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Hospitales especializados,622112,Hospitales del sector privado de otras especialidades médicas,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Hospitales generales públicos,622211,Hospitales generales del sector público,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Hospitales especializados públicos,622212,Hospitales del sector público de otras especialidades médicas,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Hospitales generales públicos estatales,622311,Hospitales generales del sector público estatal,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Hospitales especializados públicos estatales,622312,Hospitales del sector público estatal de otras especialidades médicas,COD–TSS,Directa,Sí,OK,OK,OK,ÚNICO
+Servicios de salud,Asistencia social,623111,Asilos y otras residencias del sector privado para el cuidado de ancianos,COD–TSS,Sectorial,No,OK,OK,OK,ÚNICO
+Ganadería/pecuario,Actividades pecuarias y servicios relacionados con la cría y explotación de animales,115210,Servicios relacionados con la cría y explotación de animales,Sin par específico,Sectorial,Sí,OK,OK,OK,ÚNICO
+Manejo de residuos,Manejo de residuos peligrosos,562211,Manejo de residuos peligrosos,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO
+Manejo de residuos,Manejo de residuos no peligrosos,562221,Manejo de residuos no peligrosos,COD–TSS,Sectorial,Sí,OK,OK,OK,ÚNICO

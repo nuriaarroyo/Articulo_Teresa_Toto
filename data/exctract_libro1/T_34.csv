@@ -1,0 +1,10 @@
+﻿Proceso/Etapa,COD,TSS,TKN/NH4+-N,TP,E. coli,Eficiencia reportada,Ubicación
+Tamizado,,X,,,,80-90% (TSS),Métodos
+Flotación,,X,,,,80% (TSS),Métodos
+Biológico,X,,,,,80-90% (COD),"Métodos, Fig.6"
+AOP,X,,,,,+15-20% (COD),"Abstract, Conclus."
+MBR,X,X,X,X,,"90% (COD), 60-85% (TKN), 59-60% (NH4+-N), 50-99% (TP), <80 mg/L (TSS)","Tabla 4, Fig.7, Fig.8"
+Ozonización,X,,,,X,"+10-15% (COD), reducción (E. coli, sin % explícito)","Fig.9, Discusión"
+,,,,,,,
+,,,,,,,
+,,,,,,,

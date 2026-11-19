@@ -1,0 +1,18 @@
+﻿Proceso / tecnología,COD,TSS,N,P,E. coli
+SBR,✓,—,✓,✓,—
+MBBR,—,—,✓,✓,—
+MLE-MBR,—,—,✓,✓,—
+ABR-MBR,—,—,✓,✓,—
+SBBR,—,—,✓,✓,—
+MASSR,✓,—,✓,✓,—
+AO-MBR,✓,—,✓,✓,—
+IFAS,✓,—,✓,✓,—
+AO,✓,—,✓,✓,—
+A2O-MBR,✓,—,✓,✓,—
+Humedales construidos,✓,✓,✓,✓,—
+,,,,,
+Categoría de proceso,COD,TSS,N,P,E. coli
+Reactores biológicos / lodos activados,✓,—,✓,✓,—
+Biorreactores de membrana (MBR),—,—,✓,✓,—
+Procesos anaerobio–anóxico–aerobio,✓*,—,✓,✓,—
+Humedales construidos,✓,✓,✓,✓,—
