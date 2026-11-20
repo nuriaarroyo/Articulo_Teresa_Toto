@@ -81,6 +81,21 @@ CODIGOS_MENCIONADOS = {
 # Subsectores mencionados solo a 3 dígitos (Universo_rellenos_sanitarios: "562").
 SUBSECTORES_MENCIONADOS = {"Manejo de residuos": "562"}
 
+# Descargas "padrón" para el cruce con el inventario de PTAR: sectores SCIAN completos
+# elegidos según el giro del inventario CONAGUA (31-33, 11, 21, 493). Solo se filtran
+# por cuenca, SIN filtro SCIAN del estudio (si no, se perderían los dueños de PTAR).
+PREFIJOS_SOLO_CUENCA = ("denue_puebla_", "denue_tlaxcala_")
+# Palabra en el nombre de la carpeta padrón -> prefijos SCIAN que debería contener
+SECTORES_POR_PALABRA = {
+    "agricultura": ("11",), "mineria": ("21",),
+    "industria": ("31", "32", "33"), "almacenamiento": ("493",),
+}
+
+
+def solo_cuenca(carpeta: str) -> bool:
+    return carpeta.startswith(PREFIJOS_SOLO_CUENCA)
+
+
 codigos = {c for lista in CODIGOS_SCIAN.values() for c in lista}
 if INCLUIR_CODIGOS_NO:
     codigos |= {c for lista in CODIGOS_NO.values() for c in lista}
@@ -110,7 +125,8 @@ def leer_carpeta(carpeta: Path) -> dict | None:
         return None
 
     df = pd.concat(
-        [pd.read_csv(f, encoding=ENCODING_DENUE, dtype=str) for f in csvs],
+        [pd.read_csv(f, encoding=ENCODING_DENUE, dtype=str).assign(archivo_denue=f.name)
+         for f in csvs],
         ignore_index=True,
     )
     lat = pd.to_numeric(df[COL_LAT], errors="coerce")
@@ -126,13 +142,15 @@ def leer_carpeta(carpeta: Path) -> dict | None:
     en_cuenca[puntos.index] = puntos.to_crs(cuenca.crs).within(cuenca_geom)
 
     scian = df[COL_SCIAN].str.strip().str.split(".").str[0]
+    en_codigos = (pd.Series(True, index=df.index) if solo_cuenca(carpeta.name)
+                  else scian.isin(codigos))
     return {
         "carpeta": carpeta.name,
         "df": df,
         "scian": scian,
         "con_coord": con_coord,
         "en_cuenca": en_cuenca,
-        "en_codigos": scian.isin(codigos),
+        "en_codigos": en_codigos,
         "puntos_mapa": puntos.to_crs(CRS_MAPA),
     }
 
@@ -140,9 +158,17 @@ def leer_carpeta(carpeta: Path) -> dict | None:
 def resumen(d: dict) -> pd.DataFrame:
     """Imprime los conteos y devuelve los registros finales (cuenca + códigos)."""
     final = d["df"][d["en_cuenca"] & d["en_codigos"]]
-    print(f"[{d['carpeta']}] {len(d['df']):,} registros | sin coordenadas: "
+    modo = "solo cuenca (padrón)" if solo_cuenca(d["carpeta"]) else "cuenca + SCIAN del estudio"
+    print(f"[{d['carpeta']}] modo: {modo}\n    {len(d['df']):,} registros | sin coordenadas: "
           f"{(~d['con_coord']).sum():,} | en cuenca: {d['en_cuenca'].sum():,} | "
-          f"en cuenca y códigos: {len(final):,}")
+          f"resultado: {len(final):,}")
+    if solo_cuenca(d["carpeta"]):   # ¿trae los sectores que dice su nombre?
+        for palabra, prefijos in SECTORES_POR_PALABRA.items():
+            if palabra in d["carpeta"]:
+                for pre in prefijos:
+                    if not d["scian"].str.startswith(pre).any():
+                        print(f"    AVISO: la carpeta dice '{palabra}' pero no trae ningún "
+                              f"registro SCIAN {pre}*")
     fuera_lista = d["scian"][d["en_cuenca"] & ~d["en_codigos"]].value_counts()
     if len(fuera_lista):
         print(f"    códigos en la cuenca que NO están en la lista (descartados): "
@@ -263,8 +289,9 @@ def mapa_carpeta(d: dict, n_final: int) -> go.Figure:
                   f"fuera de la cuenca del Alto Atoyac</b><br>"
                   f"<span style='font-size:13px'>Total descargado: {total:,}"
                   f" → dentro de la cuenca: {n_dentro:,} ({n_dentro / max(total, 1):.1%})"
-                  f" → dentro y con SCIAN del estudio: {n_final:,}"
-                  f"{f' · sin coordenadas: {sin_coord:,}' if sin_coord else ''}</span>"),
+                  + ("" if solo_cuenca(d["carpeta"])
+                     else f" → dentro y con SCIAN del estudio: {n_final:,}")
+                  + f"{f' · sin coordenadas: {sin_coord:,}' if sin_coord else ''}</span>"),
             x=0.5, xanchor="center", font=dict(size=17)),
         legend=dict(x=0.01, y=0.99, bgcolor="rgba(255,255,255,0.9)",
                     bordercolor="#888", borderwidth=1, font=dict(size=12),
@@ -346,6 +373,57 @@ def verificar_scian(datos: list[dict]) -> pd.DataFrame:
     return tabla
 
 
+#%% Cobertura municipal de cada descarga
+def _norm(s) -> str:
+    import unicodedata
+    return " ".join(unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore")
+                    .decode().upper().split())
+
+
+def verificar_cobertura(datos: list[dict]) -> pd.DataFrame:
+    """Municipios de la cuenca (de los estados presentes en cada descarga) sin ningún
+    registro en esa descarga. Detecta municipios olvidados al descargar del mapa DENUE."""
+    if not MUNICIPIOS_GPKG.exists():
+        return pd.DataFrame()
+    mun = gpd.read_file(MUNICIPIOS_GPKG, ignore_geometry=True)
+    mun["ent"], mun["mun"] = mun["nom_ent"].map(_norm), mun["nom_mun"].map(_norm)
+    # (estado, municipio, clase SCIAN) -> carpetas que tienen registros ahí
+    presencia: dict[tuple, set] = {}
+    for d in datos:
+        df = d["df"]
+        for k in set(zip(df["Entidad federativa"].map(_norm), df["Municipio"].map(_norm),
+                         d["scian"])):
+            presencia.setdefault(k, set()).add(d["carpeta"])
+
+    filas = []
+    for d in datos:
+        df = d["df"]
+        estados = set(df["Entidad federativa"].map(_norm))
+        sectores = set(d["scian"].dropna())
+        presentes = set(zip(df["Entidad federativa"].map(_norm), df["Municipio"].map(_norm)))
+        for _, m in mun[mun["ent"].isin(estados)].iterrows():
+            if (m["ent"], m["mun"]) in presentes:
+                continue
+            # ¿Otra descarga SÍ tiene registros de las mismas clases SCIAN en ese municipio?
+            otras = set().union(*[presencia.get((m["ent"], m["mun"], s), set())
+                                  for s in sectores]) - {d["carpeta"]}
+            filas.append({"carpeta": d["carpeta"], "estado": m["nom_ent"],
+                          "municipio_cuenca_sin_registros": m["nom_mun"],
+                          "omision_probable": bool(otras),
+                          "evidencia_en": "; ".join(sorted(otras))})
+    tabla = pd.DataFrame(filas)
+    print("\nCobertura municipal (municipios de la cuenca sin registros en la descarga):")
+    if tabla.empty:
+        print("  Todas las descargas cubren todos los municipios de la cuenca de sus estados.")
+        return tabla
+    prob = tabla[tabla["omision_probable"]]
+    print(f"  {len(tabla)} combinaciones descarga–municipio sin registros; "
+          f"{len(prob)} son OMISIÓN PROBABLE (otra descarga sí tiene esas clases SCIAN ahí):")
+    for carpeta, g in prob.groupby("carpeta"):
+        print(f"    {carpeta}: {', '.join(g['municipio_cuenca_sin_registros'])}")
+    return tabla
+
+
 #%% Ejecutar
 def main() -> None:
     SALIDA.mkdir(parents=True, exist_ok=True)
@@ -361,14 +439,22 @@ def main() -> None:
         datos.append(d)
         final = resumen(d)
         destino = SALIDA / f"{carpeta.name}.csv"
+        final = final.assign(
+            carpeta_denue=carpeta.name,
+            modo_filtro="padron" if solo_cuenca(carpeta.name) else "estudio")
         final.to_csv(destino, index=False, encoding="utf-8-sig")
         print(f"    csv  -> {destino.relative_to(ROOT)}")
         guardar_figura(mapa_carpeta(d, len(final)), carpeta.name)
         print()
 
-    tabla = verificar_scian(datos)
+    tabla = verificar_scian([d for d in datos if not solo_cuenca(d["carpeta"])])
     reporte = FIGURAS / "verificacion_scian.csv"
     tabla.to_csv(reporte, index=False, encoding="utf-8-sig")
+    print(f"  reporte -> {reporte.relative_to(ROOT)}")
+
+    cobertura = verificar_cobertura(datos)
+    reporte = FIGURAS / "cobertura_municipios.csv"
+    cobertura.to_csv(reporte, index=False, encoding="utf-8-sig")
     print(f"  reporte -> {reporte.relative_to(ROOT)}\nListo.")
 
 
