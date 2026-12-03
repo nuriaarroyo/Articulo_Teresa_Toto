@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Auxiliares de LaTeX (el .tex y el .pdf sí se versionan)
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Archivos temporales de Office y del sistema
+~$*
+.~lock.*
+Thumbs.db
+desktop.ini
+.DS_Store

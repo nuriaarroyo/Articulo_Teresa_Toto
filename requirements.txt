@@ -1,0 +1,12 @@
+# Probado con Python 3.13
+pandas>=2.2
+numpy>=2.0
+geopandas>=1.0
+shapely>=2.0
+pyogrio>=0.9
+matplotlib>=3.9
+plotly>=5.20
+kaleido>=0.2        # opcional: exportar mapas plotly a PNG
+openpyxl>=3.1
+reportlab>=4.0      # reportes PDF de scripts/denue (05 y 06)
+# El informe de scripts/analisis_pares/06 necesita LaTeX (latexmk o pdflatex, p. ej. MiKTeX o TeX Live)
