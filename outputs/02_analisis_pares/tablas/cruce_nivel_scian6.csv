@@ -1,0 +1,63 @@
+﻿row_0,Primario,Secundario,Terciario,No especificado,total
+311110 Elaboración de alimentos para animales,0,1,0,0,1
+"311340 Elaboración de dulces, chicles y productos de confitería que no sean de chocolate",0,1,0,0,1
+311423 Conservación de guisos y otros alimentos preparados por procesos distintos a la congelación,0,1,0,0,1
+311511 Elaboración de leche líquida,0,2,0,0,2
+"311512 Elaboración de leche en polvo, condensada y evaporada",1,0,0,0,1
+311811 Panificación industrial,0,1,0,0,1
+311820 Elaboración de galletas y pastas para sopa,0,1,0,0,1
+312111 Elaboración de refrescos y otras bebidas no alcohólicas,0,5,0,0,5
+312112 Purificación y embotellado de agua,1,1,0,0,2
+313112 Preparación e hilado de fibras blandas naturales,2,0,0,0,2
+313113 Fabricación de hilos para coser y bordar,0,2,0,0,2
+313210 Fabricación de telas anchas de tejido de trama,5,3,0,1,9
+313310 Acabado de productos textiles,0,0,0,1,1
+313320 Fabricación de telas recubiertas,1,0,0,0,1
+315229 Confección en serie de otra ropa exterior de materiales textiles,1,0,0,0,1
+322122 Fabricación de papel a partir de pulpa,4,0,0,0,4
+322299 Fabricación de otros productos de cartón y papel,1,0,0,0,1
+325110 Fabricación de petroquímicos básicos del gas natural y del petróleo refinado,0,1,0,0,1
+325130 Fabricación de pigmentos y colorantes sintéticos,1,0,0,0,1
+325180 Fabricación de otros productos químicos básicos inorgánicos,1,1,0,0,2
+325190 Fabricación de otros productos químicos básicos orgánicos,1,1,0,1,3
+325211 Fabricación de resinas sintéticas,3,1,0,0,4
+"325320 Fabricación de pesticidas y otros agroquímicos, excepto fertilizantes",0,1,0,0,1
+325411 Fabricación de materias primas para la industria farmacéutica,0,1,0,0,1
+325412 Fabricación de preparaciones farmacéuticas,0,1,0,0,1
+"325610 Fabricación de jabones, limpiadores y dentífricos",3,0,0,0,3
+325991 Fabricación de cerillos,0,1,0,1,2
+325999 Fabricación de otros productos químicos,2,2,0,0,4
+326110 Fabricación de bolsas y películas de plástico flexible,0,1,0,0,1
+326140 Fabricación de espumas y productos de poliestireno,1,0,0,0,1
+326192 Fabricación de autopartes de plástico con y sin reforzamiento,2,0,0,0,2
+326194 Fabricación de otros productos de plástico de uso industrial sin reforzamiento,0,1,0,0,1
+327112 Fabricación de muebles de baño,2,0,0,1,3
+327122 Fabricación de azulejos y losetas no refractarias,2,3,0,1,6
+327214 Fabricación de fibra de vidrio,1,0,0,1,2
+327320 Fabricación de concreto,1,0,0,0,1
+327391 Fabricación de productos preesforzados de concreto,0,1,0,0,1
+327991 Fabricación de productos a base de piedras de cantera,2,0,0,0,2
+331111 Complejos siderúrgicos,0,1,0,0,1
+331210 Fabricación de tubos y postes de hierro y acero,0,1,0,0,1
+331220 Fabricación de otros productos de hierro y acero,0,2,0,0,2
+331510 Moldeo por fundición de piezas de hierro y acero,0,1,0,0,1
+332211 Fabricación de herramientas de mano metálicas sin motor,0,1,0,0,1
+"332610 Fabricación de alambre, productos de alambre y resortes",0,1,0,0,1
+332810 Recubrimientos y terminados metálicos,1,0,0,0,1
+332991 Fabricación de baleros y rodamientos,0,0,0,1,1
+332999 Fabricación de otros productos metálicos,0,0,0,1,1
+333411 Fabricación de equipo de aire acondicionado y calefacción,1,0,0,0,1
+333510 Fabricación de maquinaria y equipo para la industria metalmecánica,1,0,0,0,1
+335312 Fabricación de equipo y aparatos de distribución de energía eléctrica,0,1,0,0,1
+336110 Fabricación de automóviles y camionetas,0,1,0,0,1
+336310 Fabricación de motores de gasolina y sus partes para vehículos automotrices,1,1,0,0,2
+336320 Fabricación de equipo eléctrico y electrónico y sus partes para vehículos automotores,2,1,0,0,3
+336340 Fabricación de partes de sistemas de frenos para vehículos automotrices,0,1,0,0,1
+336350 Fabricación de partes de sistemas de transmisión para vehículos automotores,0,2,0,0,2
+336370 Fabricación de piezas metálicas troqueladas para vehículos automotrices,1,2,0,0,3
+336390 Fabricación de otras partes para vehículos automotrices,0,2,0,0,2
+336992 Fabricación de bicicletas y triciclos,1,0,0,0,1
+"337120 Fabricación de muebles, excepto cocinas integrales, muebles modulares de baño y muebles de oficina y estantería",0,1,0,0,1
+339112 Fabricación de material desechable de uso médico,0,2,0,0,2
+339930 Fabricación de juguetes,1,0,0,0,1
+"339940 Fabricación de artículos y accesorios para escritura, pintura, dibujo y actividades de oficina",0,1,0,0,1

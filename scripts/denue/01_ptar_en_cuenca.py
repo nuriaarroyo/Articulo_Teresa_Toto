@@ -20,15 +20,27 @@ Para cada registro se calcula:
   mun_espacial   : municipio donde cae el punto (capa municipal de la cuenca)
   mun_coincide   : ¿coincide con el MUNICIPIO declarado en el inventario?
 
+Agrupación por usuario (un usuario puede tener varias PTAR / varios registros):
+  id_usuario         : grupo de registros del mismo usuario. Se unen si comparten la
+                       clave de empresa (nombre sin forma jurídica, sin sufijos de planta
+                       "A/B/C", "PLANTA …", "DIVISIÓN …"; CIA = COMPAÑÍA) o un alias de
+                       empresa entre paréntesis ("(BASF)", "(IDESA)").
+  n_ptar_usuario     : cuántas PTAR tiene ese usuario
+  tipo_usuario       : UNICA | COMPLEJO (todas sus plantas con coordenadas a ≤ 1 km
+                       entre sí) | MULTISEDE (alguna a > 1 km) | SIN_COORD (no se puede saber)
+  ptar_mismo_usuario : CONSECUTIVO de las demás PTAR del grupo
+
 Salida: data/01_porcessed/ptar/ptar_inventario_2019.csv (los 219 registros, con
 banderas; NO se descarta nada, el filtrado se hace en el paso 3).
 """
 
 #%%
+import sys
 import unicodedata
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 
 
@@ -44,6 +56,10 @@ def encontrar_raiz() -> Path:
 
 
 ROOT = encontrar_raiz()
+sys.path.insert(0, str(ROOT / "scripts" / "denue"))
+from nombres import alias_de_grupo, clave_empresa, variantes_nombre  # noqa: E402
+
+RADIO_COMPLEJO_KM = 1.0
 INVENTARIO = ROOT / "data" / "teresa_excel" / "6_INVENTARIO_PTARI_2019_-RIO_ALTO_ATOYAC.xlsx"
 HOJA = "merge_usuarios_ptar"
 CAPAS = ROOT / "data" / "00_raw" / "cuenca_atoyac" / "capas_gpkg"
@@ -136,6 +152,57 @@ if REVISION.exists():
           f"| sin revisión (195–219): {ptar['Consecutivo'].isna().sum()} "
           f"| nombre distinto entre tablas: {distinto.sum()} (ver columna rev_nombre)")
     ptar = ptar.rename(columns={"Establecimiento": "rev_nombre"}).drop(columns="Consecutivo")
+
+#%% Agrupación de registros por usuario (union-find sobre claves de empresa y alias)
+padre = list(range(len(ptar)))
+
+
+def raiz(i):
+    while padre[i] != i:
+        padre[i] = padre[padre[i]]
+        i = padre[i]
+    return i
+
+
+por_clave: dict[str, int] = {}
+for i, nombre in enumerate(ptar["usuario"]):
+    vs = variantes_nombre(nombre)
+    claves = ({clave_empresa(vs[0])} if vs else set()) | set(alias_de_grupo(nombre))
+    for k in claves - {""}:
+        if k in por_clave:
+            padre[raiz(i)] = raiz(por_clave[k])
+        else:
+            por_clave[k] = i
+grupo = [raiz(i) for i in range(len(ptar))]
+ptar["id_usuario"] = pd.Series(grupo).map(
+    {g: f"U{n:03d}" for n, g in enumerate(dict.fromkeys(grupo), start=1)}).values
+ptar["n_ptar_usuario"] = ptar.groupby("id_usuario")["CONSECUTIVO"].transform("size")
+ptar["ptar_mismo_usuario"] = ptar.groupby("id_usuario")["CONSECUTIVO"].transform(
+    lambda s: [", ".join(str(x) for x in s if x != c) for c in s]).values
+
+
+def tipo_usuario(g: pd.DataFrame) -> str:
+    if len(g) == 1:
+        return "UNICA"
+    c = g[g["estado_coord"] == "OK"]
+    if len(c) < 2:
+        return "SIN_COORD"
+    la, lo = np.radians(c["lat"].values), np.radians(c["lon"].values)
+    h = (np.sin((la[:, None] - la) / 2) ** 2
+         + np.cos(la[:, None]) * np.cos(la) * np.sin((lo[:, None] - lo) / 2) ** 2)
+    dmax = (2 * 6371 * np.arcsin(np.sqrt(h))).max()
+    return "COMPLEJO" if dmax <= RADIO_COMPLEJO_KM else "MULTISEDE"
+
+
+tipos = ptar.groupby("id_usuario").apply(tipo_usuario, include_groups=False)
+ptar["tipo_usuario"] = ptar["id_usuario"].map(tipos)
+multi = ptar[ptar["n_ptar_usuario"] > 1]
+print(f"\nUsuarios distintos: {ptar['id_usuario'].nunique()} (de {len(ptar)} registros) | "
+      f"con varias PTAR: {multi['id_usuario'].nunique()} "
+      f"({tipos[tipos != 'UNICA'].value_counts().to_dict()})")
+for gid, g in multi.groupby("id_usuario"):
+    print(f"  {gid} [{g['tipo_usuario'].iat[0]}] " + " | ".join(
+        f"{c}: {u[:45]}" for c, u in zip(g["CONSECUTIVO"], g["usuario"])))
 
 SALIDA.parent.mkdir(parents=True, exist_ok=True)
 ptar.to_csv(SALIDA, index=False, encoding="utf-8-sig")

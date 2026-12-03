@@ -1,0 +1,35 @@
+﻿CONSECUTIVO,usuario,accion,integrar_en,no_plantas_final,comentario,fecha
+27,CALCETINES DE EXPORTACION SAN JOSE SA DE CV,MANTENER,,,"Calcetines San José: 3 PTAR en el mismo predio (≤ 81 m), mismo proceso pero nivel y gasto distintos. Sin discutir: se mantienen separadas.",2026-11-26
+28,CALCETINES DE EXPORTACION SAN JOSE SA DE CV,MANTENER,,,Ver 27.,2026-11-26
+29,"CALCETINES DE EXPORTACIÓN SAN JOSÉ, S.A. DE C.V.",MANTENER,,,Ver 27.,2026-11-26
+30,"CIA. CERILLERA ATLAS, S.A. DE C.V.",MANTENER,,,"Cerillera Atlas: 164 m, nivel y proceso distintos. Sin discutir: se mantienen separadas.",2026-11-26
+31,"COMPAÑÍA CERILLERA ATLAS, S.A. DE C.V.",MANTENER,,,Ver 30.,2026-11-26
+33,DRAEXLMAIER COMPONENTS AUTOMOTIVE DE MÉXICO A,MANTENER,,,"DRAEXLMAIER: registro que representa al complejo A+B+C (33, 34, 35). Misma coordenada, dirección, nivel, proceso y receptor; solo cambia el gasto. Gastos sumados: 0.030 + 0.030 + 0.531 = 0.591 l/s. OJO: A y B son idénticas en todo, incluso el gasto; si fueran un duplicado, el complejo serían 2 plantas y 0.561 l/s.",2026-11-26
+34,DRAEXLMAIER COMPONENTS AUTOMOTIVE DE MÉXICO B,SUMAR_A_COMPLEJO,33,,DRAEXLMAIER B: se integra al complejo 33 (suma gasto y plantas).,2026-11-26
+35,DRAEXLMAIER COMPONENTS AUTOMOTIVE DE MÉXICO C,SUMAR_A_COMPLEJO,33,,DRAEXLMAIER C: se integra al complejo 33 (suma gasto y plantas).,2026-11-26
+46,ACABADOS Y CORTES TEXTILES S.A. DE C.V. (ANTES TARRANT MÉXICO),DESCARTAR,48,,"Acabados y Cortes Textiles: misma planta que la 48, que declara ser su nombre actual ('ANTES ACABADOS Y CORTES TEXTILES'). Mismo nivel, proceso, receptor y gasto de operación (16.2 l/s), a 1.2 km. La 46 declaraba 24 l/s instalados contra 16.2 de la 48; se conservan los de la 48.",2026-11-26
+48,"INDUSTRIAL TEXTIL DE PUEBLA, S.A. DE C.V. (ANTES ACABADOS Y CORTES TEXTILES S.A. DE C.V.)",MANTENER,,,Industrial Textil de Puebla: se queda como el registro vigente de la planta (absorbe a la 46).,2026-11-26
+74,"ACABADOS Y CORTES TEXTILES, S.A DE C.V. (ACAFINTEX)",MANTENER,,,"ACAFINTEX: en la ciudad de Puebla, a 36 km de la 46 y la 48, con otro nivel, proceso y receptor. Es otra planta.",2026-11-26
+50,"PORCELANITE LAMOSA, S.A. DE C.V",SALIDA_ADICIONAL,51,,"LAMOSA: misma planta que la 51 (a 260 m, mismo proceso y gasto de 0.67 l/s); solo cambia el destino del agua. Su receptor (riego de áreas verdes) se agrega a la 51 como segunda salida.",2026-11-26
+51,"PORCELANITE LAMOSA, S.A. DE C.V",MANTENER,,1,LAMOSA: una sola planta con dos salidas (Barranca Los Pesos y riego de áreas verdes). El inventario declara NO. DE PLANTAS = 2 en este registro; se deja en 1 por decisión de revisión.,2026-11-26
+52,"AS MAQUILA DE MEXICO,S, DE R.L, DE C.V. (ANTES IDEAL STANDARD, S.A. DE C.V.)",MANTENER,,,"AS Maquila / Ideal Standard: 316 m, nivel y proceso distintos. Sin discutir: se mantienen separadas.",2026-11-26
+54,"IDEAL STANDARD, S.A. DE C.V. (ANTES MAPRIL)",MANTENER,,,Ver 52.,2026-11-26
+77,"ALEN DEL CENTRO, S.A. DE C.V.",MANTENER,,,"ALEN: misma coordenada, mismo nivel, proceso distinto (fisicoquímico contra coagulación) y gasto muy distinto (0.46 contra 48.6 l/s). Plantas distintas en el mismo predio.",2026-11-26
+78,"ALEN DEL CENTRO, S.A. DE C.V.",MANTENER,,,Ver 77.,2026-11-26
+92,"CIBA ESPECIALIDADES QUÍMICAS MÉXICO,S.A. DE C.V. (BASF)",MANTENER,,,"CIBA/BASF: misma coordenada que la 93, pero una es primaria y la otra secundaria, con gastos distintos. Plantas distintas en el mismo predio.",2026-11-26
+93,"CIBA GEIGY MEXICANA, S.A. DE C.V. (BASF)",MANTENER,,,Ver 92.,2026-11-26
+96,"DEGUSSA CATALIZADORES, S.A. DE C.V. (BASF)",MANTENER,,,"Degussa (BASF): mismo predio que la 92 y la 93, con otro proceso y receptor. Planta distinta.",2026-11-26
+102,"FÁBRICA DE MÁQUINAS Y ACCESORIOS S.A. DE C.V. (FAMA, S.A. DE C.V.)",MANTENER,,,"FAMA: misma coordenada que la 104, pero una es secundaria y la otra primaria, con receptores distintos. Plantas distintas en el mismo predio.",2026-11-26
+104,FAMA S.A. DE C.V.,MANTENER,,,Ver 102.,2026-11-26
+115,"HILATURAS PARRAS, S.A. DE C.V.",MANTENER,,,"Hilaturas Parras: misma coordenada, nivel y proceso que la 116; cambia el gasto. Sin discutir: se mantienen separadas (caso parecido a DRAEXLMAIER).",2026-11-26
+116,"HILATURAS PARRAS, S.A. DE C.V.",MANTENER,,,Ver 115.,2026-11-26
+118,"INDUSTRIAS DERIVADAS DEL ETILENO, S.A. DE C.V. (IDESA)",MANTENER,,,"IDESA, sede Parque Industrial Puebla 2000 (con la 136). Grupo con otra sede en Xaloztoc (208, 210) a 38 km. Plantas reales y separadas.",2026-11-26
+136,SÍNTESIS ORGÁNICAS S.A. DE C.V.,MANTENER,,,"IDESA / Síntesis Orgánicas, sede Puebla 2000. Ver 118.",2026-11-26
+208,"POLIESTIRENO Y DERIVADOS, S.A. DE C.V. (IDESA)",MANTENER,,,"IDESA / Poliestireno y Derivados, sede Xaloztoc. Ver 118.",2026-11-26
+210,"SÍNTESIS ORGÁNICAS, S.A. DE C.V. (IDESA)",MANTENER,,,"IDESA / Síntesis Orgánicas, sede Xaloztoc. Ver 118.",2026-11-26
+131,PRODUCTOS PELIKAN S.A. DE C.V.,DESCARTAR,132,,"PELIKAN: mismo nivel, proceso, receptor y gasto (4.177 contra 4.178 l/s) que la 132, a 8.7 km. La 131 no trae dirección y su coordenada no cuadra; la 132 cae frente al Parque Industrial Puebla 2000, como dice su dirección. Registro duplicado con la coordenada mal.",2026-11-26
+132,"PRODUCTOS PELIKAN, S.A. DE C.V.",MANTENER,,,PELIKAN: registro vigente (absorbe a la 131).,2026-11-26
+137,"SÍNTESIS Y PROCESADOS DE MÉXICO, S.A. DE C.V.",MANTENER,,,"Síntesis y Procesados de México: 109 m, mismo nivel y proceso, gasto distinto. Sin discutir: se mantienen separadas.",2026-11-26
+138,"SINTESIS Y PROCESADOS DE MEXICO, S.A. DE C.V.",MANTENER,,,Ver 137.,2026-11-26
+190,"SAINT GOBAIN VETROTEX AMERICA, S.A. DE C.V. (ANTES VETROTEX AMÉRICA, S.A. DE C.V.)",MANTENER,,,"Saint Gobain Vetrotex: 98 m, nivel y proceso distintos. Sin discutir: se mantienen separadas.",2026-11-26
+191,"VETROTEX AMERICA, S.A. DE C.V.",MANTENER,,,Ver 190.,2026-11-26

@@ -1,0 +1,22 @@
+﻿var_1,var_2,V_cramer,p_perm
+Grupo SCIAN (3 díg.),Sector,0.943,0.001
+Nivel,Tipo,0.847,0.001
+Grupo SCIAN (3 díg.),Nivel,0.366,0.004
+Grupo SCIAN (3 díg.),Gasto instalado (terciles),0.304,0.002
+Gasto instalado (terciles),Receptor,0.3,0.001
+Sector,Tipo,0.281,0.003
+Nivel,Sector,0.266,0.01
+Grupo SCIAN (3 díg.),Tamaño (personal),0.24,0.035
+Tamaño (personal),Tipo,0.217,0.025
+Grupo SCIAN (3 díg.),Tipo,0.158,0.172
+Receptor,Tamaño (personal),0.147,0.128
+Gasto instalado (terciles),Sector,0.135,0.086
+Grupo SCIAN (3 díg.),Receptor,0.132,0.213
+Receptor,Sector,0.13,0.171
+Gasto instalado (terciles),Tamaño (personal),0.127,0.104
+Gasto instalado (terciles),Tipo,0.125,0.155
+Sector,Tamaño (personal),0.0,1.0
+Nivel,Gasto instalado (terciles),0.0,1.0
+Nivel,Tamaño (personal),0.0,1.0
+Nivel,Receptor,0.0,1.0
+Receptor,Tipo,0.0,1.0

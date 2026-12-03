@@ -1,0 +1,40 @@
+﻿row_0,Primario,Secundario,Terciario,No especificado,total
+3111 Alimentos para animales,0,1,0,0,1
+"3113 Azúcares, chocolates, dulces y similares",0,1,0,0,1
+"3114 Conservación de frutas, verduras y guisos",0,1,0,0,1
+3115 Productos lácteos,1,2,0,0,3
+3118 Panadería y tortillas,0,2,0,0,2
+3121 Industria de las bebidas,1,6,0,0,7
+3131 Preparación e hilado de fibras; hilos,2,2,0,0,4
+3132 Fabricación de telas,5,3,0,1,9
+3133 Acabado y recubrimiento de textiles,1,0,0,1,2
+3152 Confección de prendas de vestir,1,0,0,0,1
+"3221 Pulpa, papel y cartón",4,0,0,0,4
+3222 Productos de papel y cartón,1,0,0,0,1
+3251 Químicos básicos,3,3,0,1,7
+"3252 Resinas, hules sintéticos y fibras químicas",3,1,0,0,4
+"3253 Fertilizantes, pesticidas y agroquímicos",0,1,0,0,1
+3254 Productos farmacéuticos,0,2,0,0,2
+"3256 Jabones, limpiadores y preparaciones de tocador",3,0,0,0,3
+3259 Otros productos químicos,2,3,0,1,6
+3261 Productos de plástico,3,2,0,0,5
+3271 Productos a base de arcillas y refractarios,4,3,0,2,9
+3272 Vidrio y productos de vidrio,1,0,0,1,2
+3273 Cemento y productos de concreto,1,1,0,0,2
+3279 Otros productos de minerales no metálicos,2,0,0,0,2
+3311 Industria básica del hierro y del acero,0,1,0,0,1
+3312 Productos de hierro y acero,0,3,0,0,3
+3315 Moldeo por fundición de piezas metálicas,0,1,0,0,1
+3322 Herramientas de mano y utensilios metálicos,0,1,0,0,1
+"3326 Alambre, productos de alambre y resortes",0,1,0,0,1
+3328 Recubrimientos y terminados metálicos,1,0,0,0,1
+3329 Otros productos metálicos,0,0,0,2,2
+"3334 Aire acondicionado, calefacción y refrigeración",1,0,0,0,1
+3335 Maquinaria para la industria metalmecánica,1,0,0,0,1
+3353 Equipo de generación y distribución eléctrica,0,1,0,0,1
+3361 Automóviles y camiones,0,1,0,0,1
+3363 Partes para vehículos automotores,4,9,0,0,13
+3369 Otro equipo de transporte,1,0,0,0,1
+3371 Muebles (excepto oficina),0,1,0,0,1
+3391 Equipo y material desechable de uso médico,0,2,0,0,2
+3399 Otras industrias manufactureras,1,1,0,0,2

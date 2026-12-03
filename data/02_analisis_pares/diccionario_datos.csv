@@ -1,0 +1,120 @@
+﻿columna,origen,descripcion
+CONSECUTIVO,Derivada / cruce,Identificador de la PTAR en el inventario CONAGUA 2019
+denue_ID,Derivada / cruce,ID del establecimiento DENUE asignado como usuario
+usuario,Derivada / cruce,Nombre del usuario en el inventario CONAGUA
+id_usuario,Derivada / cruce,Agrupador de registros del mismo usuario (01_ptar_en_cuenca.py)
+metodo_asignacion,Derivada / cruce,Cómo se aceptó el par: S1 nombre / S2 proximidad + giro / S1 sugerido por grupo
+clase_coincidencia,Derivada / cruce,"Clase de la coincidencia (ALTA, MEDIA, BAJA…; PROX_GIRO_<nivel>; alerta de grupo)"
+comentario_asignacion,Derivada / cruce,Comentario de la revisión manual
+scian6,Derivada / cruce,Código SCIAN a 6 dígitos
+scian6_nombre,Derivada / cruce,Nombre del código SCIAN a 6 dígitos
+scian5,Derivada / cruce,Código SCIAN a 5 dígitos
+scian5_nombre,Derivada / cruce,Nombre del código SCIAN a 5 dígitos (no hay catálogo local: se nombra por sus clases presentes)
+scian4,Derivada / cruce,Código SCIAN a 4 dígitos
+scian4_nombre,Derivada / cruce,Nombre del código SCIAN a 4 dígitos
+scian3,Derivada / cruce,Código SCIAN a 3 dígitos
+scian3_nombre,Derivada / cruce,Nombre del código SCIAN a 3 dígitos
+scian2,Derivada / cruce,Código SCIAN a 2 dígitos
+scian2_nombre,Derivada / cruce,Nombre del código SCIAN a 2 dígitos
+actividad_denue,Derivada / cruce,Nombre de la clase SCIAN del establecimiento DENUE
+actividad_inventario,Derivada / cruce,Actividad específica / tipo de industria de la revisión manual del inventario
+tipo_tratamiento,Derivada / cruce,"PROCESO DE TRATAMIENTO agrupado (Biológico, Fisicoquímico, Combinado, Físico/primario, Otro, No especificado)"
+nivel_tratamiento,Derivada / cruce,NIVEL DE TRATAMIENTO normalizado
+q_instalado_ls,Derivada / cruce,Gasto instalado (l/s)
+q_operacion_ls,Derivada / cruce,Gasto de operación (l/s)
+uso_capacidad_pct,Derivada / cruce,100 × gasto de operación / gasto instalado
+bandera_capacidad,Derivada / cruce,OK; OPERACION_IGUAL_A_INSTALADO (probable copia del dato); OPERACION_MAYOR_A_INSTALADO (error); SIN_DATO
+dist_ptar_denue_km,Derivada / cruce,Distancia en línea recta entre la PTAR y el establecimiento DENUE (km)
+receptor_tipo,Derivada / cruce,"CUERPO RECEPTOR O REUSO agrupado (Río Atoyac, otro río, barranca/arroyo/canal, infiltración/suelo, reúso, no especificado)"
+descarga_a_cuerpo_de_agua,Derivada / cruce,"Verdadero si descarga a un río, barranca, arroyo o canal"
+estrato,Derivada / cruce,Personal ocupado del establecimiento DENUE
+establecimiento_grande,Derivada / cruce,Verdadero si el estrato es de 51 personas o más
+municipio_ptar,Derivada / cruce,"Municipio donde cae la PTAR (espacial; si falta, el declarado)"
+ptar_lat,Derivada / cruce,Latitud de la PTAR
+ptar_lon,Derivada / cruce,Longitud de la PTAR
+denue_lat,Derivada / cruce,Latitud del establecimiento DENUE
+denue_lon,Derivada / cruce,Longitud del establecimiento DENUE
+n_ptar_del_usuario_en_base,Derivada / cruce,Cuántas PTAR del mismo usuario hay en la base
+denue_compartido_por_n_ptar,Derivada / cruce,Cuántas PTAR de la base apuntan al mismo establecimiento DENUE
+ptar_AÑO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_ESTADO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_REGIÓN HIDROLÓGICO- ADMINISTRATIVA,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_MUNICIPIO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_LOCALIDAD,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_usuario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_TIPO DE INDUSTRIA O GIRO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_GASTO INSTALADO (l/s),Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_GASTO DE OPERACIÓN (l/s),Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_NIVEL DE TRATAMIENTO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_PROCESO DE TRATAMIENTO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_CUERPO RECEPTOR O REUSO,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_LONGITUD,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_LATITUD,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_estado_coord,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_en_cuenca,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_dist_cuenca_km,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_mun_espacial,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_mun_coincide,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_rev_nombre,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_rev_tipo_industria,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_rev_sector,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_rev_industria_agrupada,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_rev_actividad_especifica,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_id_usuario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_n_ptar_usuario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_ptar_mismo_usuario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_tipo_usuario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_no_plantas_inventario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_no_plantas_operacion,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_no_plantas,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_consecutivos_integrados,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_decision,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+ptar_decision_comentario,Inventario CONAGUA 2019 (ptar_cuenca_2019.csv),Columna original de la fuente
+denue_Clee,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de la Unidad Económica,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Razón social,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Código de la clase de actividad SCIAN,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de clase de la actividad,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Descripcion estrato personal ocupado,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo de vialidad,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de la vialidad,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo de entre vialidad 1,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de entre vialidad 1,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo de entre vialidad 2,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de entre vialidad 2,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo de entre vialidad 3,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de entre vialidad 3,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Número exterior o kilómetro,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Letra exterior,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Edificio,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Edificio Piso,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Número interior,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Letra interior,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo de asentamiento humano,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Nombre de asentamiento humano,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo centro comercial,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+"denue_Corredor industrial, centro comercial o mercado público",DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Número de local,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Código Postal,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Clave entidad,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Entidad federativa,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Clave municipio,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Municipio,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Clave localidad,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Localidad,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Área geoestadística básica ,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Manzana,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Número de teléfono,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Correo electrónico,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Sitio en Internet,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Tipo de establecimiento,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Latitud,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Longitud,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_Fecha de incorporación al DENUE,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_archivo_denue,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_fecha_descarga,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_carpetas_denue,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_en_filtro_estudio,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_grupos_estudio,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_sector_scian,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente
+denue_posible_duplicado_de,DENUE maestro de la cuenca (denue_maestro_cuenca.csv),Columna original de la fuente

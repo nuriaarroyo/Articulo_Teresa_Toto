@@ -2,7 +2,7 @@
 Paso 3 – Cruce PTAR (inventario CONAGUA 2019) ↔ DENUE maestro de la cuenca:
 ¿qué establecimiento del DENUE es el usuario (dueño) de cada PTAR?
 
-Entradas: data/01_porcessed/ptar/ptar_inventario_2019.csv    (scripts/denue/01_ptar_en_cuenca.py)
+Entradas: data/01_porcessed/ptar/ptar_cuenca_2019.csv        (scripts/denue/01b_ptar_consolidar.py)
           data/01_porcessed/denue_maestro_cuenca.csv          (scripts/denue/02_denue_maestro.py)
 Salidas : data/01_porcessed/cruce_ptar_denue/candidatos.csv    todos los pares evaluados y clasificados
           data/01_porcessed/cruce_ptar_denue/resumen_ptar.csv  una fila por PTAR con su mejor candidato
@@ -12,8 +12,13 @@ Salidas : data/01_porcessed/cruce_ptar_denue/candidatos.csv    todos los pares e
      informativa de la PTAR se buscan palabras iguales o parecidas (≥ RATIO_PALABRA)
      en el vocabulario del DENUE, y siglas (MIM ~ MEXICANA DE INDUSTRIAS Y MARCAS).
    - por PROXIMIDAD: todo establecimiento a ≤ RADIO_MISMO_PREDIO_KM.
-2. Similitud de nombre (nombres.py normaliza: formas jurídicas, acentos, sinónimos)
-   - cada palabra pesa por su rareza (IDF) en ~31 000 nombres del DENUE
+   - nombres alternos: además del nombre del inventario se buscan los nombres guardados a
+     mano en data/01_porcessed/cruce_ptar_denue/alias_empresas.csv (empresa sucesora,
+     grupo o marca: JOHNSON CONTROLS -> ADIENT). La columna via_alias marca esos pares.
+2. Similitud de nombre (nombres.py normaliza: formas jurídicas, acentos, apóstrofos, sinónimos)
+   - cada palabra pesa por su rareza (IDF) en ~31 000 nombres del DENUE; un calificativo
+     geográfico (MEXICO, PUEBLA, TLAXCALA) que NO coincide pesa FACTOR_GEOGRAFICA de su IDF
+     ("LUK MEXICO" ~ "LUK PUEBLA"); si coincide cuenta completo ("AS MAQUILA MEXICO")
    - parcial  = % del nombre corto que aparece en el largo
    - completa = % del nombre largo cubierto
    - peso_comun ≥ PESO_MIN: se exige compartir al menos una palabra poco frecuente
@@ -24,13 +29,17 @@ Salidas : data/01_porcessed/cruce_ptar_denue/candidatos.csv    todos los pares e
       (siglas sueltas valen como parcial 70: solo llegan a MEDIA y a ≤ 1 km;
        DENUE sin nombre propio —"… SIN NOMBRE"— nunca coincide por nombre)
       MEDIA (marca)   ≤ 1 km y comparten una palabra casi única (≤ DF_MARCA nombres),
-                      p. ej. SCHNEIDER ELECTRIC MEXICO ~ SCHNEIDER INDUSTRIAL TLAXCALA
+                      p. ej. SCHNEIDER ELECTRIC MEXICO ~ SCHNEIDER INDUSTRIAL TLAXCALA.
+                      Marcas de 3 letras (LUK, DOW) solo a ≤ RADIO_MISMO_PREDIO_KM.
       BAJA            5–15 km, parcial ≥ 85 y completa ≥ 75
       SOLO_NOMBRE     > 15 km o PTAR sin coordenadas: parcial y completa ≥ 90 y mismo municipio
+                      (con ptar_cuenca_2019.csv todas tienen coordenadas: solo aplica a > 15 km)
       SOLO_PROXIMIDAD ≤ 0.2 km sin coincidencia de nombre (no cuenta como coincidencia)
 4. Evidencia adicional (columnas, no cambian la clase; sirven para validar y ordenar)
-   mismo_municipio, giro_compatible (giro CONAGUA vs sector SCIAN), sim_direccion
-   (dirección del inventario vs calle/colonia/localidad DENUE), estrato de personal.
+   mismo_municipio, giro_compatible (giro CONAGUA vs sector SCIAN: casi siempre True porque
+   INDUSTRIAL abarca 31-33), sector_compatible (sector de la revisión manual, rev_sector,
+   vs subsector SCIAN de 3 dígitos: más fino), sim_direccion (dirección del inventario vs
+   calle/colonia/localidad DENUE), estrato de personal.
 
 Nada se acepta automáticamente: las salidas son candidatos para validar.
 """
@@ -57,12 +66,14 @@ def encontrar_raiz() -> Path:
     raise FileNotFoundError(f"No encontré data/00_raw subiendo desde {inicio}")
 
 
+sys.stdout.reconfigure(encoding="utf-8")      # la consola de Windows no imprime "≤"
 ROOT = encontrar_raiz()
 sys.path.insert(0, str(ROOT / "scripts" / "denue"))
-from nombres import (es_generico, normalizar_nombre, palabras, sigla,  # noqa: E402
-                     sin_acentos, variantes_nombre)
+from giros import giro_compatible, sector_compatible  # noqa: E402
+from nombres import (GEOGRAFICAS, alias_corporativos, es_generico,  # noqa: E402
+                     normalizar_nombre, palabras, sigla, sin_acentos, variantes_nombre)
 
-PTAR_CSV = ROOT / "data" / "01_porcessed" / "ptar" / "ptar_inventario_2019.csv"
+PTAR_CSV = ROOT / "data" / "01_porcessed" / "ptar" / "ptar_cuenca_2019.csv"
 DENUE_CSV = ROOT / "data" / "01_porcessed" / "denue_maestro_cuenca.csv"
 SALIDA = ROOT / "data" / "01_porcessed" / "cruce_ptar_denue"
 
@@ -75,6 +86,7 @@ DF_INFORMATIVA = 30          # palabra "poco frecuente": aparece en ≤ 30 nombr
 DF_MARCA = 5                 # palabra casi única (marca): aparece en ≤ 5 nombres del DENUE
 DF_MAX_BLOQUEO = 400        # palabras más comunes no generan candidatos por sí solas
 RATIO_PALABRA = 0.85         # similitud mínima entre palabras (errores de escritura)
+FACTOR_GEOGRAFICA = 0.5      # MEXICO / PUEBLA / TLAXCALA sin pareja pesan la mitad
 
 COL_NOMBRE, COL_RAZON = "Nombre de la Unidad Económica", "Razón social"
 COL_SCIAN = "Código de la clase de actividad SCIAN"
@@ -82,14 +94,6 @@ COLS_DIRECCION = ["Nombre de la vialidad", "Nombre de entre vialidad 1",
                   "Nombre de asentamiento humano", "Localidad",
                   "Corredor industrial, centro comercial o mercado público",
                   "Número exterior o kilómetro", "Código Postal"]
-
-# Giro del inventario CONAGUA -> prefijos SCIAN compatibles
-GIRO_A_SCIAN = {
-    "INDUSTRIAL": ("31", "32", "33"), "AGROPECUARIO": ("11",), "PECUARIO": ("11",),
-    "MINERIA": ("21", "327"), "ALMACENAMIENTO Y DISTRIBUCION DE PETROLEO Y GAS": ("49", "43", "46"),
-    "SERVICIOS": ("46", "48", "49", "56", "62", "81", "33"),
-}
-
 
 def norm_txt(s) -> str:
     return " ".join(sin_acentos(str(s)).upper().split()) if isinstance(s, str) else ""
@@ -102,7 +106,12 @@ denue["lat"] = pd.to_numeric(denue["Latitud"], errors="coerce")
 denue["lon"] = pd.to_numeric(denue["Longitud"], errors="coerce")
 print(f"PTAR: {len(ptar)} | DENUE maestro: {len(denue):,}")
 
-ptar["variantes"] = ptar["usuario"].map(variantes_nombre)
+ptar["alias"] = ptar["usuario"].map(alias_corporativos)
+ptar["variantes"] = [list(dict.fromkeys(v + a))
+                     for v, a in zip(ptar["usuario"].map(variantes_nombre), ptar["alias"])]
+con_alias = ptar[ptar["alias"].str.len() > 0]
+print(f"Nombres alternos (alias_empresas.csv) aplicados a {len(con_alias)} PTAR: "
+      + "; ".join(f"{c} -> {', '.join(a)}" for c, a in zip(con_alias["CONSECUTIVO"], con_alias["alias"])))
 denue["variantes"] = [
     list(dict.fromkeys(v for v in (normalizar_nombre(a), normalizar_nombre(b)) if v))
     for a, b in zip(denue[COL_NOMBRE], denue[COL_RAZON])
@@ -116,6 +125,12 @@ N = len(denue)
 
 def idf(w: str) -> float:
     return math.log((N + 1) / (df_pal.get(w, 0) + 1)) + 1
+
+
+def idf_sin_pareja(w: str) -> float:
+    """Peso de una palabra que NO encontró pareja en el otro nombre. Un calificativo
+    geográfico distinto (MEXICO vs PUEBLA) resta solo FACTOR_GEOGRAFICA de su peso."""
+    return idf(w) * (FACTOR_GEOGRAFICA if w in GEOGRAFICAS else 1.0)
 
 
 PESO_MIN = math.log((N + 1) / (DF_INFORMATIVA + 1)) + 1   # = idf de una palabra con df = DF_INFORMATIVA
@@ -168,16 +183,19 @@ def similitud(a: str, b: str) -> tuple[float, float, float, str]:
 
 def _similitud_palabras(pa: list[str], pb: list[str]) -> tuple[float, float, float, str]:
     corto, largo = (pa, pb) if sum(map(idf, pa)) <= sum(map(idf, pb)) else (pb, pa)
-    comun, peso, total = [], 0.0, 0.0
+    comun, peso, total, usadas = [], 0.0, 0.0, set()
     for w in corto:
-        total += idf(w)
         mejor = max(largo, key=lambda x: SequenceMatcher(None, w, x).ratio())
         r = 1.0 if w == mejor else (   # parecido aproximado solo en palabras de ≥ 5 letras
             SequenceMatcher(None, w, mejor).ratio() if min(len(w), len(mejor)) >= 5 else 0)
         if r >= RATIO_PALABRA:
             peso += min(idf(w), idf(mejor)) * r
             comun.append(w if w == mejor else f"{w}~{mejor}")
-    total_largo = sum(idf(w) for w in largo)
+            usadas.add(mejor)
+            total += idf(w)
+        else:
+            total += idf_sin_pareja(w)
+    total_largo = sum(idf(w) if w in usadas else idf_sin_pareja(w) for w in largo)
     return (round(100 * peso / total, 1), round(min(100, 100 * peso / total_largo), 1),
             round(peso, 2), " ".join(comun))
 
@@ -262,17 +280,18 @@ for i, p in ptar.iterrows():
     else:
         dist = np.full(len(denue), np.nan)
 
-    # marca: coincidencia EXACTA (el parecido aproximado da PLATA~PLANTA, TENIDOS~TEJIDOS)
+    # marca: coincidencia EXACTA (el parecido aproximado da PLATA~PLANTA, TENIDOS~TEJIDOS).
+    # Las de 3 letras (LUK, DOW) solo cuentan en el mismo predio: hay más choques casuales.
     marcas_ptar = {w for v in p["variantes"] for w in palabras(v)
-                   if len(w) >= 4 and 0 < df_pal.get(w, 0) <= DF_MARCA}
+                   if len(w) >= 3 and not w.isdigit() and w not in GEOGRAFICAS
+                   and 0 < df_pal.get(w, 0) <= DF_MARCA}
     muns_ptar = {norm_txt(p["MUNICIPIO"]), norm_txt(p.get("mun_espacial"))} - {""}
-    giro = norm_txt(p["TIPO DE INDUSTRIA O GIRO"])
-    prefijos = GIRO_A_SCIAN.get(giro, ())
     for j in cand:
         d = denue.iloc[j]
         parcial, completa, peso, comun, va, vb = mejor_similitud(p["variantes"], d["variantes"])
         mismo_mun = mun_denue[j] in muns_ptar
-        marca = bool(marcas_ptar & {w for v in d["variantes"] for w in palabras(v)})
+        comunes = marcas_ptar & {w for v in d["variantes"] for w in palabras(v)}
+        marca = any(len(w) >= 4 or dist[j] <= RADIO_MISMO_PREDIO_KM for w in comunes)
         clase = clasificar(parcial, completa, peso, dist[j], mismo_mun, d["generico"], marca)
         if clase is None:
             continue
@@ -288,15 +307,20 @@ for i, p in ptar.iterrows():
             "dist_km": None if np.isnan(dist[j]) else round(float(dist[j]), 3),
             "sim_parcial": parcial, "sim_completa": completa, "peso_comun": peso,
             "palabras_comunes": comun, "variante_ptar": va, "variante_denue": vb,
+            "via_alias": va in p["alias"],
             "marca_compartida": marca, "mismo_municipio": mismo_mun,
-            "giro_compatible": scian[j].startswith(prefijos) if prefijos else None,
+            "giro_compatible": giro_compatible(p["TIPO DE INDUSTRIA O GIRO"], scian[j]),
+            "sector_compatible": sector_compatible(p.get("rev_sector"), scian[j]),
             "sim_direccion": sim_direccion(p.get("LOCALIDAD"), dir_denue[j]),
         })
 
 cand = pd.DataFrame(filas)
 orden = {"ALTA": 0, "MEDIA": 1, "BAJA": 2, "SOLO_NOMBRE": 3, "SOLO_PROXIMIDAD": 4}
 cand["_o"] = cand["clase"].map(orden)
-cand["evidencias"] = (cand[["mismo_municipio", "giro_compatible"]].fillna(False).astype(int).sum(1)
+# Actividad compatible: el sector de la revisión manual si existe; si no, el giro CONAGUA
+actividad = cand["sector_compatible"].where(cand["sector_compatible"].notna(), cand["giro_compatible"])
+cand["evidencias"] = (cand["mismo_municipio"].astype(int)
+                      + actividad.fillna(False).astype(bool).astype(int)
                       + (cand["sim_direccion"] >= 50).astype(int))
 cand = (cand.sort_values(["CONSECUTIVO", "_o", "sim_parcial", "evidencias", "dist_km"],
                          ascending=[True, True, False, False, True])

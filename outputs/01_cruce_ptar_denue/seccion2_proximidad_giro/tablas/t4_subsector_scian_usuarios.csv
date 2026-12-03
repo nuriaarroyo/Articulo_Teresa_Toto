@@ -1,0 +1,17 @@
+﻿subsector_scian,subsector_nombre,n_ptar,ptar
+325,Química,23,"30, 31, 38, 77, 78, 87, 92, 93, 96, 137, 138, 142, 154, 169, 170, 187, 193, 204, 206, 207, 210, 214, 216"
+336,Equipo de transporte,15,"1, 15, 18, 23, 33, 47, 83, 88, 105, 124, 173, 177, 184, 203, 217"
+313,Insumos y acabados textiles,14,"26, 44, 48, 71, 73, 103, 117, 144, 146, 147, 148, 163, 164, 165"
+327,Minerales no metálicos,12,"5, 43, 49, 51, 52, 53, 55, 61, 63, 68, 185, 190"
+311,Industria alimentaria,9,"37, 41, 64, 85, 90, 108, 134, 135, 192"
+312,Bebidas y tabaco,5,"10, 25, 99, 174, 195"
+331,Metálicas básicas,5,"42, 106, 107, 175, 209"
+332,Productos metálicos,5,"19, 95, 109, 113, 140"
+339,Otras manufacturas,4,"132, 181, 183, 211"
+,,3,"76, 98, 196"
+322,Papel,3,"4, 9, 159"
+326,Plástico y hule,2,"67, 130"
+333,Maquinaria y equipo,2,"101, 110"
+315,Prendas de vestir,1,60
+335,Equipo eléctrico,1,2
+337,Muebles,1,20

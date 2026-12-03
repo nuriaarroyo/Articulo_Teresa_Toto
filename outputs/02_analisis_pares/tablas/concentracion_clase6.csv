@@ -1,0 +1,12 @@
+﻿codigo,nombre,n_ptar,n_denue_clase_cuenca,pct_de_la_clase_con_ptar,dist_estandar_ptar_km,dist_estandar_industria_km,razon_vs_industria,razon_vs_todas_las_ptar,vecino_mas_cercano_medio_km,municipio_principal,pct_en_municipio_principal,n_municipios,centro_lat,centro_lon,lectura
+325610,"Fabricación de jabones, limpiadores y dentífricos",3,85,2.4,2.87,17.06,0.17,0.16,2.03,Puebla,100.0,1,19.08061,-98.17444,concentrada respecto a su industria
+325999,Fabricación de otros productos químicos,4,34,5.9,3.7,18.65,0.2,0.2,2.14,Puebla,100.0,1,19.09806,-98.21266,concentrada respecto a su industria
+327112,Fabricación de muebles de baño,3,6,33.3,4.04,11.57,0.35,0.22,3.03,Santa Isabel Xiloxoxtla,33.3,3,19.23964,-98.19769,concentrada respecto a su industria
+336320,Fabricación de equipo eléctrico y electrónico y sus partes para vehículos automotores,3,16,18.8,11.4,17.58,0.65,0.62,16.93,Santa Cruz Quilehtla,33.3,3,19.23213,-98.32252,dispersión parecida a su industria
+336370,Fabricación de piezas metálicas troqueladas para vehículos automotrices,3,28,10.7,7.64,11.5,0.66,0.42,7.92,Cuautlancingo,33.3,3,19.09454,-98.16841,dispersión parecida a su industria
+325211,Fabricación de resinas sintéticas,4,11,36.4,17.72,20.32,0.87,0.97,5.51,Xicohtzinco,50.0,3,19.30473,-98.14563,dispersión parecida a su industria
+325190,Fabricación de otros productos químicos básicos orgánicos,3,6,50.0,22.71,25.93,0.88,1.24,25.06,San Martín Texmelucan,33.3,3,19.33555,-98.34973,dispersión parecida a su industria
+322122,Fabricación de papel a partir de pulpa,4,5,60.0,24.0,23.98,1.0,1.31,20.55,San Martín Texmelucan,50.0,3,19.26799,-98.25155,dispersión parecida a su industria
+327122,Fabricación de azulejos y losetas no refractarias,6,7,71.4,11.09,11.08,1.0,0.61,4.15,Huejotzingo,16.7,6,19.26258,-98.29109,dispersión parecida a su industria
+312111,Elaboración de refrescos y otras bebidas no alcohólicas,5,9,55.6,20.03,19.39,1.03,1.1,8.13,Huejotzingo,40.0,3,19.19542,-98.25145,más dispersa que su industria
+313210,Fabricación de telas anchas de tejido de trama,9,193,4.1,16.1,15.04,1.07,0.88,2.46,Puebla,44.4,4,19.19105,-98.31622,más dispersa que su industria

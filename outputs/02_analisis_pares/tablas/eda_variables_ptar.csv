@@ -1,0 +1,113 @@
+﻿CONSECUTIVO,scian3,scian3_nombre,tipo_tratamiento,nivel_tratamiento,receptor_tipo,tamano,q_instalado_ls,q_terciles,dist_rio_mayor_km,dist_rio_atoyac_km
+1,336,Equipo de transporte,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,0.984,Gasto medio,6.98,6.98
+2,335,Equipo eléctrico,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,2.62,Gasto alto,7.27,7.27
+4,322,Papel,Físico / primario,Primario,Barranca / arroyo / canal,51–250 personas,0.208333,Gasto bajo,15.61,15.61
+5,327,Minerales no metálicos,Físico / primario,Primario,Barranca / arroyo / canal,≤ 50 personas,0.128575,Gasto bajo,13.29,13.29
+9,322,Papel,Fisicoquímico,Primario,Barranca / arroyo / canal,51–250 personas,15.78,Gasto alto,2.74,28.43
+10,312,Bebidas y tabaco,Biológico,Secundario,Otro río,251+ personas,20.0,Gasto alto,4.98,30.13
+14,322,Papel,Fisicoquímico,Primario,Reúso (riego / proceso),251+ personas,11.57,Gasto alto,7.17,36.98
+15,336,Equipo de transporte,Biológico,Secundario,Reúso (riego / proceso),251+ personas,0.232,Gasto bajo,2.39,2.39
+18,336,Equipo de transporte,Biológico,Secundario,Barranca / arroyo / canal,51–250 personas,1.47,Gasto medio,2.11,2.11
+19,332,Productos metálicos,Fisicoquímico,No especificado,Otro río,51–250 personas,0.033555,Gasto bajo,0.07,0.07
+20,337,Muebles,Biológico,Secundario,Infiltración / suelo,≤ 50 personas,0.095,Gasto bajo,2.55,2.55
+23,336,Equipo de transporte,Biológico,Secundario,Río Atoyac,251+ personas,45.197,Gasto alto,1.77,1.77
+25,312,Bebidas y tabaco,Combinado (biológico + otro),Secundario,Otro río,251+ personas,6.407292,Gasto alto,5.98,5.98
+26,313,Insumos y acabados textiles,Fisicoquímico,Primario,Otro río,251+ personas,2.04,Gasto alto,5.94,5.94
+30,325,Química,No especificado,Secundario,Reúso (riego / proceso),≤ 50 personas,0.06,Gasto bajo,5.43,5.43
+31,325,Química,Fisicoquímico,No especificado,Infiltración / suelo,≤ 50 personas,0.242988,Gasto bajo,5.3,5.3
+33,336,Equipo de transporte,Biológico,Primario,Infiltración / suelo,251+ personas,0.591,Gasto medio,5.77,5.77
+37,311,Industria alimentaria,Fisicoquímico,Primario,Reúso (riego / proceso),≤ 50 personas,0.29,Gasto bajo,5.7,5.7
+38,325,Química,Biológico,Secundario,Otro río,251+ personas,0.519329,Gasto medio,7.1,7.1
+41,311,Industria alimentaria,Biológico,Secundario,Otro río,251+ personas,1.15,Gasto medio,5.91,5.91
+42,331,Metálicas básicas,Biológico,Secundario,Otro río,51–250 personas,0.21,Gasto bajo,1.85,1.85
+43,327,Minerales no metálicos,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,251+ personas,0.561,Gasto medio,1.52,1.52
+44,313,Insumos y acabados textiles,Combinado (biológico + otro),No especificado,Otro río,251+ personas,35.253899,Gasto alto,4.08,4.08
+47,336,Equipo de transporte,Biológico,Primario,Reúso (riego / proceso),251+ personas,0.35,Gasto bajo,2.89,2.89
+48,313,Insumos y acabados textiles,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,16.203704,Gasto alto,1.43,1.43
+49,327,Minerales no metálicos,Fisicoquímico,Primario,Reúso (riego / proceso),251+ personas,0.67,Gasto medio,2.43,2.43
+51,327,Minerales no metálicos,Combinado (biológico + otro),No especificado,Barranca / arroyo / canal,251+ personas,0.67,Gasto medio,2.32,2.32
+52,327,Minerales no metálicos,Fisicoquímico,No especificado,Infiltración / suelo,251+ personas,0.28,Gasto bajo,7.29,12.29
+53,327,Minerales no metálicos,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,0.6,Gasto medio,4.46,15.63
+54,327,Minerales no metálicos,Fisicoquímico,Primario,Reúso (riego / proceso),251+ personas,0.32,Gasto bajo,7.19,12.58
+55,327,Minerales no metálicos,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,0.26,Gasto bajo,5.16,5.16
+57,325,Química,Combinado (biológico + otro),Secundario,Infiltración / suelo,≤ 50 personas,0.6,Gasto medio,2.56,2.56
+60,315,Prendas de vestir,Fisicoquímico,Primario,Reúso (riego / proceso),251+ personas,12.82,Gasto alto,0.41,0.41
+61,327,Minerales no metálicos,Físico / primario,Primario,Infiltración / suelo,≤ 50 personas,2.31,Gasto alto,0.2,0.2
+63,327,Minerales no metálicos,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,0.7,Gasto medio,0.4,0.4
+64,311,Industria alimentaria,Biológico,Secundario,Infiltración / suelo,51–250 personas,0.23,Gasto bajo,0.33,0.33
+67,326,Plástico y hule,Físico / primario,Secundario,Río Atoyac,≤ 50 personas,0.3,Gasto bajo,0.82,0.82
+68,327,Minerales no metálicos,Biológico,Secundario,Infiltración / suelo,251+ personas,1.38,Gasto medio,6.11,6.11
+71,313,Insumos y acabados textiles,Fisicoquímico,Primario,Barranca / arroyo / canal,≤ 50 personas,1.15,Gasto medio,0.17,0.17
+73,313,Insumos y acabados textiles,Fisicoquímico,No especificado,Río Atoyac,51–250 personas,1.492638,Gasto medio,0.0,0.0
+76,312,Bebidas y tabaco,Biológico,Secundario,Barranca / arroyo / canal,≤ 50 personas,0.46,Gasto bajo,7.73,7.73
+77,325,Química,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,0.463,Gasto bajo,8.27,8.27
+78,325,Química,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,48.61,Gasto alto,8.27,8.27
+83,336,Equipo de transporte,Fisicoquímico,Secundario,Barranca / arroyo / canal,251+ personas,2.037,Gasto alto,9.2,9.2
+85,311,Industria alimentaria,Biológico,Secundario,Reúso (riego / proceso),251+ personas,0.285,Gasto bajo,8.52,8.52
+87,325,Química,Fisicoquímico,Primario,Reúso (riego / proceso),51–250 personas,0.695,Gasto medio,7.88,7.88
+88,336,Equipo de transporte,No especificado,Primario,Barranca / arroyo / canal,251+ personas,1.26,Gasto medio,13.63,13.63
+90,311,Industria alimentaria,No especificado,Secundario,Barranca / arroyo / canal,251+ personas,5.497685,Gasto alto,7.79,7.79
+91,312,Bebidas y tabaco,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,5.409,Gasto alto,7.57,7.57
+92,325,Química,No especificado,Primario,Río Atoyac,51–250 personas,11.374,Gasto alto,0.21,0.21
+93,325,Química,No especificado,Secundario,Río Atoyac,51–250 personas,12.57,Gasto alto,0.21,0.21
+94,326,Plástico y hule,Físico / primario,Primario,Barranca / arroyo / canal,251+ personas,3.422081,Gasto alto,7.81,7.81
+95,332,Productos metálicos,Biológico,Secundario,Infiltración / suelo,251+ personas,0.99,Gasto medio,4.76,4.76
+96,325,Química,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,51–250 personas,0.020833,Gasto bajo,0.21,0.21
+99,312,Bebidas y tabaco,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,≤ 50 personas,3.23,Gasto alto,8.59,8.59
+101,333,Maquinaria y equipo,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,0.092014,Gasto bajo,8.33,8.33
+103,313,Insumos y acabados textiles,Fisicoquímico,Primario,Barranca / arroyo / canal,51–250 personas,2.454,Gasto alto,0.5,0.5
+105,336,Equipo de transporte,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,1.18,Gasto medio,8.14,8.14
+106,331,Metálicas básicas,Biológico,Secundario,Infiltración / suelo,51–250 personas,0.013194,Gasto bajo,13.55,13.55
+107,331,Metálicas básicas,Biológico,Secundario,Barranca / arroyo / canal,≤ 50 personas,0.052083,Gasto bajo,5.14,5.14
+108,311,Industria alimentaria,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,0.6,Gasto medio,3.69,3.69
+109,332,Productos metálicos,Fisicoquímico,Primario,Barranca / arroyo / canal,51–250 personas,0.58,Gasto medio,7.58,7.58
+110,333,Maquinaria y equipo,No especificado,Primario,Infiltración / suelo,≤ 50 personas,0.143519,Gasto bajo,13.74,13.74
+113,332,Productos metálicos,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,251+ personas,0.88,Gasto medio,4.43,4.43
+117,313,Insumos y acabados textiles,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,0.197,Gasto bajo,8.16,8.16
+123,313,Insumos y acabados textiles,No especificado,Primario,Barranca / arroyo / canal,51–250 personas,0.222,Gasto bajo,7.75,7.75
+124,336,Equipo de transporte,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,251+ personas,0.922454,Gasto medio,9.15,9.15
+126,326,Plástico y hule,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,3.24,Gasto alto,2.87,2.87
+128,327,Minerales no metálicos,Otro,Primario,Infiltración / suelo,≤ 50 personas,0.006,Gasto bajo,0.14,0.14
+130,326,Plástico y hule,Fisicoquímico,Primario,Infiltración / suelo,251+ personas,0.111111,Gasto bajo,4.73,4.73
+132,339,Otras manufacturas,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,4.178241,Gasto alto,7.9,7.9
+135,311,Industria alimentaria,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,0.13,Gasto bajo,9.23,9.23
+140,332,Productos metálicos,Combinado (biológico + otro),No especificado,Barranca / arroyo / canal,251+ personas,1.091824,Gasto medio,4.21,4.21
+142,325,Química,No especificado,Primario,Barranca / arroyo / canal,≤ 50 personas,208.33,Gasto alto,2.76,2.76
+144,313,Insumos y acabados textiles,Fisicoquímico,Primario,Río Atoyac,251+ personas,2.43,Gasto alto,0.17,0.17
+146,313,Insumos y acabados textiles,No especificado,Secundario,Barranca / arroyo / canal,≤ 50 personas,0.6,Gasto medio,8.0,8.0
+147,313,Insumos y acabados textiles,Fisicoquímico,Primario,Infiltración / suelo,51–250 personas,0.015,Gasto bajo,10.11,10.11
+148,313,Insumos y acabados textiles,Biológico,Secundario,Barranca / arroyo / canal,51–250 personas,0.052,Gasto bajo,8.11,8.11
+154,325,Química,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,≤ 50 personas,1.08,Gasto medio,1.51,1.51
+159,322,Papel,Fisicoquímico,Primario,Río Atoyac,251+ personas,17.361111,Gasto alto,3.29,3.29
+162,322,Papel,Fisicoquímico,Primario,No especificado,251+ personas,10.683,Gasto alto,3.29,3.29
+163,313,Insumos y acabados textiles,Biológico,Secundario,Río Atoyac,51–250 personas,2.714518,Gasto alto,0.07,0.07
+164,313,Insumos y acabados textiles,Biológico,Secundario,Río Atoyac,51–250 personas,2.715278,Gasto alto,0.1,0.1
+165,313,Insumos y acabados textiles,Fisicoquímico,Primario,Río Atoyac,251+ personas,20.0,Gasto alto,1.28,1.28
+169,325,Química,Fisicoquímico,No especificado,Río Atoyac,51–250 personas,1.1027,Gasto medio,1.36,1.36
+170,325,Química,Biológico,Secundario,Río Atoyac,51–250 personas,24.0,Gasto alto,2.81,2.81
+173,336,Equipo de transporte,Biológico,Secundario,Reúso (riego / proceso),251+ personas,3.0,Gasto alto,2.01,2.01
+174,312,Bebidas y tabaco,Biológico,Secundario,Otro río,251+ personas,6.81,Gasto alto,5.58,5.58
+175,331,Metálicas básicas,No especificado,Secundario,Barranca / arroyo / canal,251+ personas,8.102,Gasto alto,1.51,1.51
+177,336,Equipo de transporte,Combinado (biológico + otro),Secundario,Barranca / arroyo / canal,251+ personas,0.66,Gasto medio,1.0,1.0
+181,339,Otras manufacturas,No especificado,Secundario,Reúso (riego / proceso),251+ personas,0.5,Gasto bajo,5.69,5.69
+183,339,Otras manufacturas,No especificado,Secundario,No especificado,≤ 50 personas,1.0,Gasto medio,3.76,3.76
+184,336,Equipo de transporte,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,1.33,Gasto medio,9.03,9.74
+185,327,Minerales no metálicos,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,0.35,Gasto bajo,9.15,9.7
+186,326,Plástico y hule,Fisicoquímico,Secundario,Infiltración / suelo,51–250 personas,0.125,Gasto bajo,8.82,9.65
+187,325,Química,Biológico,Secundario,Reúso (riego / proceso),51–250 personas,0.083,Gasto bajo,12.42,39.78
+190,327,Minerales no metálicos,Fisicoquímico,Primario,Barranca / arroyo / canal,251+ personas,29.5,Gasto alto,12.43,40.68
+191,327,Minerales no metálicos,Combinado (biológico + otro),No especificado,Infiltración / suelo,251+ personas,0.16,Gasto bajo,12.4,40.58
+192,311,Industria alimentaria,Biológico,Secundario,Barranca / arroyo / canal,51–250 personas,1.37,Gasto medio,0.57,4.16
+193,325,Química,No especificado,Secundario,Barranca / arroyo / canal,≤ 50 personas,0.65,Gasto medio,13.83,5.9
+195,312,Bebidas y tabaco,Biológico,Primario,Barranca / arroyo / canal,51–250 personas,4.58,Gasto alto,17.67,8.8
+203,336,Equipo de transporte,Biológico,Secundario,Infiltración / suelo,51–250 personas,0.35,Gasto bajo,9.48,31.61
+204,325,Química,Fisicoquímico,Primario,Barranca / arroyo / canal,≤ 50 personas,1.5,Gasto medio,12.06,31.77
+206,325,Química,Físico / primario,Primario,Barranca / arroyo / canal,51–250 personas,0.17,Gasto bajo,8.24,32.2
+207,325,Química,Biológico,Secundario,Barranca / arroyo / canal,51–250 personas,0.52,Gasto medio,9.77,31.7
+208,325,Química,Fisicoquímico,Primario,Barranca / arroyo / canal,51–250 personas,3.125,Gasto alto,10.69,31.35
+209,331,Metálicas básicas,Biológico,Secundario,Barranca / arroyo / canal,251+ personas,2.55,Gasto alto,7.56,30.34
+210,325,Química,Fisicoquímico,Primario,Barranca / arroyo / canal,51–250 personas,1.11,Gasto medio,10.32,31.2
+211,339,Otras manufacturas,Fisicoquímico,Primario,Río Atoyac,≤ 50 personas,0.52,Gasto medio,1.19,1.19
+214,325,Química,Fisicoquímico,Primario,Río Atoyac,51–250 personas,6.5,Gasto alto,1.25,1.25
+216,325,Química,Fisicoquímico,Primario,Río Atoyac,251+ personas,2.0,Gasto medio,1.5,1.5
+217,336,Equipo de transporte,Fisicoquímico,Primario,Infiltración / suelo,51–250 personas,0.7,Gasto medio,0.87,24.18

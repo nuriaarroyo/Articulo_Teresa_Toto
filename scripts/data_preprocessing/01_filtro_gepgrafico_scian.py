@@ -16,13 +16,20 @@ Requiere: pip install pandas geopandas pyogrio plotly kaleido
 """
 
 #%%
-import math
 from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
 import plotly.graph_objects as go
-from shapely.geometry import box
+
+# mapas_utils.py vive junto a este script (también funciona en ventana interactiva #%%)
+import sys  # noqa: E402
+_aqui = Path(__file__).resolve().parent if "__file__" in globals() else next(
+    p / "scripts" / "data_preprocessing" for p in [Path.cwd(), *Path.cwd().parents]
+    if (p / "scripts" / "data_preprocessing").is_dir())
+sys.path.insert(0, str(_aqui))
+from mapas_utils import CRS_MAPA, agregar_base, agregar_escala_norte
+from mapas_utils import guardar_figura as _guardar_figura
 
 
 def encontrar_raiz() -> Path:
@@ -50,7 +57,6 @@ COL_LAT, COL_LON = "Latitud", "Longitud"
 COL_NOMBRE = "Nombre de la Unidad Económica"
 ENCODING_DENUE = "latin-1"
 
-CRS_MAPA = "EPSG:6372"          # México ITRF2008 / LCC, en metros (escala correcta)
 MOSTRAR_MUNICIPIOS = True       # límites municipales de fondo como referencia
 COLOR_DENTRO, COLOR_FUERA = "#1f5fbf", "#d62728"
 
@@ -177,39 +183,6 @@ def resumen(d: dict) -> pd.DataFrame:
 
 
 #%% Mapa
-def geom_a_xy(geoms) -> tuple[list, list]:
-    """Coordenadas de polígonos/líneas como listas x, y separadas por None (para Plotly)."""
-    xs, ys = [], []
-
-    def agregar(coords):
-        x, y = zip(*[(c[0], c[1]) for c in coords])
-        xs.extend([*x, None])
-        ys.extend([*y, None])
-
-    for g in geoms:
-        if g is None or g.is_empty:
-            continue
-        partes = getattr(g, "geoms", [g])
-        for p in partes:
-            if p.geom_type == "Polygon":
-                agregar(p.exterior.coords)
-                for anillo in p.interiors:
-                    agregar(anillo.coords)
-            elif p.geom_type in ("LineString", "LinearRing"):
-                agregar(p.coords)
-    return xs, ys
-
-
-def longitud_escala(ancho_m: float) -> float:
-    """Longitud 'redonda' (1, 2, 5 × 10^n m) cercana a 1/5 del ancho del mapa."""
-    objetivo = ancho_m / 5
-    base = 10 ** math.floor(math.log10(objetivo))
-    for m in (5, 2, 1):
-        if m * base <= objetivo:
-            return m * base
-    return base
-
-
 def nombre_grupo(carpeta: str) -> str:
     return carpeta.removeprefix("denue_").replace("_", " ").capitalize()
 
@@ -230,20 +203,7 @@ def mapa_carpeta(d: dict, n_final: int) -> go.Figure:
 
     fig = go.Figure()
 
-    # Municipios (fondo)
-    if municipios_mapa is not None:
-        mun = gpd.clip(municipios_mapa, box(xmin, ymin, xmax, ymax))
-        mx, my = geom_a_xy(mun.geometry.simplify(150).boundary)
-        fig.add_trace(go.Scattergl(
-            x=mx, y=my, mode="lines", line=dict(color="#c8c8c8", width=0.6),
-            name="Límite municipal", hoverinfo="skip"))
-
-    # Cuenca
-    cx, cy = geom_a_xy(cuenca_mapa)
-    fig.add_trace(go.Scatter(
-        x=cx, y=cy, mode="lines", fill="toself", fillcolor="rgba(31,95,191,0.07)",
-        line=dict(color="#0b2e59", width=2.2), name="Cuenca Alto Atoyac",
-        hoverinfo="skip"))
+    agregar_base(fig, cuenca_mapa, municipios_mapa, (xmin, ymin, xmax, ymax))
 
     # Establecimientos: fuera primero, dentro encima
     for etiqueta, mascara, color in [
@@ -261,24 +221,7 @@ def mapa_carpeta(d: dict, n_final: int) -> go.Figure:
             hovertemplate="<b>%{customdata[0]}</b><br>SCIAN %{customdata[1]}<extra></extra>",
         ))
 
-    # Barra de escala (abajo a la izquierda)
-    largo = longitud_escala(xmax - xmin)
-    x0, y0 = xmin + 0.04 * (xmax - xmin), ymin + 0.05 * (ymax - ymin)
-    alto = 0.008 * (ymax - ymin)
-    for i in range(4):
-        fig.add_shape(type="rect", x0=x0 + i * largo / 4, x1=x0 + (i + 1) * largo / 4,
-                      y0=y0, y1=y0 + alto, line=dict(color="black", width=1),
-                      fillcolor="black" if i % 2 == 0 else "white")
-    for frac, texto in [(0, "0"), (0.5, f"{largo / 2000:g}"), (1, f"{largo / 1000:g} km")]:
-        fig.add_annotation(x=x0 + frac * largo, y=y0 + alto, text=texto, showarrow=False,
-                           yanchor="bottom", yshift=2, font=dict(size=11))
-
-    # Flecha de norte (arriba a la derecha)
-    fig.add_annotation(xref="paper", yref="paper", x=0.97, y=0.93, ax=0, ay=45,
-                       showarrow=True, arrowhead=2, arrowsize=1.6, arrowwidth=2.5,
-                       arrowcolor="black", text="")
-    fig.add_annotation(xref="paper", yref="paper", x=0.97, y=0.935, text="<b>N</b>",
-                       showarrow=False, yanchor="bottom", font=dict(size=16))
+    agregar_escala_norte(fig, (xmin, ymin, xmax, ymax))
 
     total = len(d["df"])
     sin_coord = int((~d["con_coord"]).sum())
@@ -311,13 +254,7 @@ def mapa_carpeta(d: dict, n_final: int) -> go.Figure:
 
 
 def guardar_figura(fig: go.Figure, nombre: str) -> None:
-    html = FIGURAS / f"{nombre}.html"
-    fig.write_html(html, include_plotlyjs="cdn")
-    try:
-        fig.write_image(FIGURAS / f"{nombre}.png", scale=2)
-        print(f"    mapa -> {html.relative_to(ROOT)} (+ .png)")
-    except Exception as e:  # kaleido no instalado / sin Chrome
-        print(f"    mapa -> {html.relative_to(ROOT)} (PNG no generado: {type(e).__name__})")
+    _guardar_figura(fig, FIGURAS, nombre, ROOT)
 
 
 #%% Verificación de códigos SCIAN

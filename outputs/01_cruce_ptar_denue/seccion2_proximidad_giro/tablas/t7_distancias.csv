@@ -1,0 +1,4 @@
+﻿mejor_clase,n_con_distancia,min_km,mediana_km,p90_km,max_km
+ALTA,76.0,0.003,0.054,0.308,0.852
+MEDIA,29.0,0.005,0.293,3.038,4.918
+BAJA,3.0,6.28,9.817,11.088,11.406

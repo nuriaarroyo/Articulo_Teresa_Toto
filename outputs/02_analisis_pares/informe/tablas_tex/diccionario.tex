@@ -1,0 +1,51 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{4.5cm} p{11cm}}
+\caption{Columnas derivadas de la base de pares. Las demás columnas son las originales del inventario (prefijo \texttt{ptar\_}) y del DENUE (prefijo \texttt{denue\_}).}\\
+\toprule
+\textbf{Columna} & \textbf{Descripción} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Columna} & \textbf{Descripción} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{CONSECUTIVO} & Identificador de la PTAR en el inventario CONAGUA 2019 \\
+\texttt{denue\_ID} & ID del establecimiento DENUE asignado como usuario \\
+\texttt{usuario} & Nombre del usuario en el inventario CONAGUA \\
+\texttt{id\_usuario} & Agrupador de registros del mismo usuario (01\_ptar\_en\_cuenca.py) \\
+\texttt{metodo\_asignacion} & Cómo se aceptó el par: S1 nombre / S2 proximidad + giro / S1 sugerido por grupo \\
+\texttt{clase\_coincidencia} & Clase de la coincidencia (ALTA, MEDIA, BAJA\ldots{}; PROX\_GIRO\_<nivel>; alerta de grupo) \\
+\texttt{comentario\_asignacion} & Comentario de la revisión manual \\
+\texttt{scian6} & Código SCIAN a 6 dígitos \\
+\texttt{scian6\_nombre} & Nombre del código SCIAN a 6 dígitos \\
+\texttt{scian5} & Código SCIAN a 5 dígitos \\
+\texttt{scian5\_nombre} & Nombre del código SCIAN a 5 dígitos (no hay catálogo local: se nombra por sus clases presentes) \\
+\texttt{scian4} & Código SCIAN a 4 dígitos \\
+\texttt{scian4\_nombre} & Nombre del código SCIAN a 4 dígitos \\
+\texttt{scian3} & Código SCIAN a 3 dígitos \\
+\texttt{scian3\_nombre} & Nombre del código SCIAN a 3 dígitos \\
+\texttt{scian2} & Código SCIAN a 2 dígitos \\
+\texttt{scian2\_nombre} & Nombre del código SCIAN a 2 dígitos \\
+\texttt{actividad\_denue} & Nombre de la clase SCIAN del establecimiento DENUE \\
+\texttt{actividad\_inventario} & Actividad específica / tipo de industria de la revisión manual del inventario \\
+\texttt{tipo\_tratamiento} & PROCESO DE TRATAMIENTO agrupado (Biológico, Fisicoquímico, Combinado, Físico/primario, Otro, No especificado) \\
+\texttt{nivel\_tratamiento} & NIVEL DE TRATAMIENTO normalizado \\
+\texttt{q\_instalado\_ls} & Gasto instalado (l/s) \\
+\texttt{q\_operacion\_ls} & Gasto de operación (l/s) \\
+\texttt{uso\_capacidad\_pct} & 100 $\times$ gasto de operación / gasto instalado \\
+\texttt{bandera\_capacidad} & OK; OPERACION\_IGUAL\_A\_INSTALADO (probable copia del dato); OPERACION\_MAYOR\_A\_INSTALADO (error); SIN\_DATO \\
+\texttt{dist\_ptar\_denue\_km} & Distancia en línea recta entre la PTAR y el establecimiento DENUE (km) \\
+\texttt{receptor\_tipo} & CUERPO RECEPTOR O REUSO agrupado (Río Atoyac, otro río, barranca/arroyo/canal, infiltración/suelo, reúso, no especificado) \\
+\texttt{descarga\_a\_cuerpo\_de\_agua} & Verdadero si descarga a un río, barranca, arroyo o canal \\
+\texttt{estrato} & Personal ocupado del establecimiento DENUE \\
+\texttt{establecimiento\_grande} & Verdadero si el estrato es de 51 personas o más \\
+\texttt{municipio\_ptar} & Municipio donde cae la PTAR (espacial; si falta, el declarado) \\
+\texttt{ptar\_lat} & Latitud de la PTAR \\
+\texttt{ptar\_lon} & Longitud de la PTAR \\
+\texttt{denue\_lat} & Latitud del establecimiento DENUE \\
+\texttt{denue\_lon} & Longitud del establecimiento DENUE \\
+\texttt{n\_ptar\_del\_usuario\_en\_base} & Cuántas PTAR del mismo usuario hay en la base \\
+\texttt{denue\_compartido\_por\_n\_ptar} & Cuántas PTAR de la base apuntan al mismo establecimiento DENUE \\
+\end{longtable}}

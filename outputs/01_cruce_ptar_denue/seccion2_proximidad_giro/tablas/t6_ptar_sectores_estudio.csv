@@ -1,0 +1,22 @@
+﻿CONSECUTIVO,usuario,mejor_clase,grupos_estudio,mejor_Código de la clase de actividad SCIAN,mejor_Nombre de clase de la actividad,NIVEL DE TRATAMIENTO,PROCESO DE TRATAMIENTO,estado_final
+37,"FALANX, S.A. DE C.V.",ALTA,alimentos,311512.0,"Elaboración de leche en polvo, condensada y evaporada",PRIMARIO,QUÍMICO Y AERACIÓN,VALIDADO
+41,"MEXICANA DE INDUSTRIAS Y MARCAS, S.A. DE C.V.",ALTA,alimentos,311511.0,Elaboración de leche líquida,SECUNDARIO,BIOLÓGICO,VALIDADO
+134,"RYC ALIMENTOS, S.A. DE C.V.",MEDIA,alimentos,311613.0,"Preparación de embutidos y otras conservas de carne de ganado, aves y otros animales comestibles",PRIMARIO,TRAMPA DE GRASAS Y ACEITES,VALIDADO
+135,"SABORMEX, S.A. DE C.V.",ALTA,alimentos,311423.0,Conservación de guisos y otros alimentos preparados por procesos distintos a la congelación,SECUNDARIO,BIOLÓGICO,VALIDADO
+192,"LICONSA S.A. DE C.V. (LECHE INDUSTRIALIZADA CONASUPO, S.A. DE C.V.)",MEDIA,alimentos,311511.0,Elaboración de leche líquida,SECUNDARIO,LODOS ACTIVADOS,VALIDADO
+26,"AUNDE, SA DE CV",ALTA,textil,313320.0,Fabricación de telas recubiertas,PRIMARIO,FISICOQUÍMICO,VALIDADO
+44,"SKYTEX MEXICO, S.A. DE C.V.",MEDIA,textil,313210.0,Fabricación de telas anchas de tejido de trama,NO ESPECIFICADO,BIOLÓGICO Y FISICOQUÍMICO,VALIDADO
+48,"INDUSTRIAL TEXTIL DE PUEBLA, S.A. DE C.V. (ANTES ACABADOS Y CORTES TEXTILES S.A. DE C.V.)",MEDIA,textil,313210.0,Fabricación de telas anchas de tejido de trama,SECUNDARIO,LODOS ACTIVADOS,VALIDADO
+70,"SPINTEX, S.A. DE C.V. (ANTES KERAMICA, S.A. DE C.V.)",BAJA,textil,313112.0,Preparación e hilado de fibras blandas naturales,SECUNDARIO,LODOS ACTIVADOS Y FLOCULACIÓN-COAGULACIÓN,RECHAZADO
+71,"TEXTILES TENEXAC, S.A. DE C.V.",ALTA,textil,313112.0,Preparación e hilado de fibras blandas naturales,PRIMARIO,FLOCULACIÓN,VALIDADO
+73,"ACABADOS RIO TEJO, S.A. DE C.V.",ALTA,textil,313310.0,Acabado de productos textiles,NO ESPECIFICADO,FISICOQUÍMICO,VALIDADO
+74,"ACABADOS Y CORTES TEXTILES, S.A DE C.V. (ACAFINTEX)",BAJA,textil,313310.0,Acabado de productos textiles,PRIMARIO,FISICOQUÍMICO,VALIDADO
+103,"FÁBRICA MARÍA, S.A. DE C.V.",ALTA,textil,313210.0,Fabricación de telas anchas de tejido de trama,PRIMARIO,FISICOQUÍMICO,VALIDADO
+117,"INDUSTRIAS COBITEL , S.A. DE C.V.",ALTA,textil,313210.0,Fabricación de telas anchas de tejido de trama,PRIMARIO,FLOCULACIÓN,VALIDADO
+144,"TELAS EL ASTURCON, S.A. DE C.V. (COVADONGA)",ALTA,textil,313210.0,Fabricación de telas anchas de tejido de trama,PRIMARIO,FISICOQUÍMICO,VALIDADO
+146,"TEÑIDOS SCALA, S.A. DE C.V.",MEDIA,textil,313113.0,Fabricación de hilos para coser y bordar,SECUNDARIO,NO ESPECIFICADO,VALIDADO
+147,TEXTILES LA ALSACIANA S. A. DE C. V.,MEDIA,textil,313112.0,Preparación e hilado de fibras blandas naturales,PRIMARIO,"CRIBADO, AIREACIÓN, SEDIMENTACIÓN, DESINFECIÓN",VALIDADO
+148,"TEXTILES MARIE LOU, S.A. DE C.V.",ALTA,textil,313113.0,Fabricación de hilos para coser y bordar,SECUNDARIO,BIOLÓGICO,VALIDADO
+163,FABRICA SAN MARTIN S.A.,ALTA,textil,313210.0,Fabricación de telas anchas de tejido de trama,SECUNDARIO,BIOLÓGICO,VALIDADO
+164,"FÁBRICA TEXTIL SAN MARTÍN, S.A. DE C.V.",ALTA,textil,313210.0,Fabricación de telas anchas de tejido de trama,SECUNDARIO,BIOLÓGICO,VALIDADO
+165,"GLOBAL DENIM, S.A. DE C.V.",ALTA,textil,313210.0,Fabricación de telas anchas de tejido de trama,PRIMARIO,FISICOQUÍMICO,VALIDADO

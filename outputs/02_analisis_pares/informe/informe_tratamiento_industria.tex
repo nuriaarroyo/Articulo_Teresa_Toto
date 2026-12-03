@@ -1,0 +1,535 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,float,pdflscape,xcolor,colortbl}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figuras/}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\sloppy
+\title{Panorama del tratamiento de aguas residuales por industria\\[2pt]
+\large PTAR del inventario CONAGUA 2019 con usuario identificado en el DENUE\\
+Cuenca del Alto Atoyac}
+\date{Generado automáticamente por \texttt{scripts/analisis\_pares/06\_informe\_latex.py}}
+\begin{document}
+\maketitle
+
+\section*{Resumen}
+Se analizan las \textbf{112 PTAR} del inventario CONAGUA 2019 dentro de la cuenca a las que
+se pudo asignar un usuario del DENUE: \textbf{105 usuarios} y \textbf{103 establecimientos
+DENUE} distintos, clasificados en 62 clases SCIAN de 6 dígitos,
+39 ramas, 15 subsectores y 3 sectores
+(todos manufactureros: 31, 32 y 33).
+
+\begin{itemize}
+\item \textbf{Tipo de tratamiento.} 40 PTAR usan tratamiento
+fisicoquímico, 39 biológico, 13
+combinado, 6 solo físico/primario, 1 otro y
+13 no lo especifican.
+\item \textbf{Nivel.} 56 secundario, 47 primario y
+9 sin especificar; ninguna reporta nivel terciario.
+\item \textbf{Qué domina en cada industria} (subsectores con 5+ PTAR): Química (325): fisicoquímico en 56\% de sus PTAR con proceso especificado; Insumos y acabados textiles (313): fisicoquímico en 62\% de sus PTAR con proceso especificado; Minerales no metálicos (327): fisicoquímico en 40\% de sus PTAR con proceso especificado; Equipo de transporte (336): biológico en 64\% de sus PTAR con proceso especificado; Industria alimentaria (311): biológico en 86\% de sus PTAR con proceso especificado; Bebidas y tabaco (312): biológico en 71\% de sus PTAR con proceso especificado; Papel (322): fisicoquímico en 80\% de sus PTAR con proceso especificado; Plástico y hule (326): fisicoquímico en 60\% de sus PTAR con proceso especificado; Metálicas básicas (331): biológico en 100\% de sus PTAR con proceso especificado; Productos metálicos (332): combinado / fisicoquímico en 40\% de sus PTAR con proceso especificado.
+\item \textbf{Cuánta agua.} El gasto instalado suma 666.7 l/s; el subsector con más
+capacidad es Química (325) con 325.3 l/s
+(49\%).
+\item \textbf{Uso de capacidad: dato poco confiable.} En 79 de 112 PTAR el gasto de
+operación es exactamente igual al instalado. Solo 32 PTAR permiten calcular un uso
+real (mediana 65\%).
+\item \textbf{Filtro de distancia.} Se excluyeron 7 pares a más de
+3 km entre la PTAR y su establecimiento (tabla~\ref{tab:excl}).
+\item \textbf{Nivel SCIAN que mejor describe.} El subsector (3 dígitos): es el de mayor
+poder explicativo corregido por azar entre los niveles donde al menos 80\% de las PTAR
+quedan en grupos de 3 o más (sección~\ref{sec:eda}). El cuerpo receptor no depende de la
+industria en ningún nivel.
+\item \textbf{Distancia.} La mediana entre la PTAR y su establecimiento es
+66 m; 11 pares están a más de 1 km
+(cuadro~\ref{tab:lejos}).
+\item \textbf{Concentración.} De las 11 clases con 3+ PTAR, 3 están
+claramente concentradas respecto a su propia industria (razón $<0.5$):
+325610 Fabricación de jabones, limpiadores y dentífricos, 325999 Fabricación de otros productos químicos, 327112 Fabricación de muebles de baño.
+\end{itemize}
+
+\subsection*{El resumen en gráficas de barras}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g16_barras_tipo_nivel}
+\caption{Tipo y nivel de tratamiento de todas las PTAR.}\label{fig:g16_barras_tipo_nivel}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g17_barras_tipo_subsector}
+\caption{Tipo de tratamiento por subsector: conteo (izquierda) y proporción (derecha).}\label{fig:g17_barras_tipo_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g18_barras_nivel_subsector}
+\caption{Nivel de tratamiento por subsector: conteo y proporción.}\label{fig:g18_barras_nivel_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g19_barras_gasto_subsector}
+\caption{Gasto instalado y número de PTAR por subsector.}\label{fig:g19_barras_gasto_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{g20_barras_uso_capacidad}
+\caption{Uso de capacidad: la mayoría de las PTAR reporta operación igual al instalado.}\label{fig:g20_barras_uso_capacidad}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{g21_barras_distancia}
+\caption{Distancia PTAR--establecimiento por rangos y método de asignación.}\label{fig:g21_barras_distancia}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g22_barras_concentracion}
+\caption{Concentración espacial de las clases con 3+ PTAR (razón $<0.5$ = concentrada respecto a su industria).}\label{fig:g22_barras_concentracion}
+\end{figure}
+
+\clearpage
+\tableofcontents
+\newpage
+
+%% ======================================================================
+\section{Datos y método}
+\subsection{Base de pares PTAR--usuario}
+La base \texttt{data/02\_analisis\_pares/base\_pares\_ptar\_denue.csv} (también en
+\texttt{.xlsx}) tiene una fila por PTAR y 119 columnas: todas las del inventario
+(\texttt{ptar\_*}, de \texttt{ptar\_cuenca\_2019.csv}), todas las del DENUE maestro de la
+cuenca (\texttt{denue\_*}) y las columnas derivadas del anexo~\ref{anexo:dic}. Un par entra
+a la base por una de tres vías:
+\begin{enumerate}
+\item \textbf{Sección 1, por nombre} (99 PTAR): estado final
+\emph{VALIDADO} o \emph{CORREGIDO\_A\_MANO} en la auditoría de
+\texttt{revision\_coincidencias.xlsx}.
+\item \textbf{Sección 2, proximidad + giro} (12 PTAR):
+\texttt{validacion = SI} en \texttt{postulados\_proximidad\_giro.csv}; lo no marcado se toma
+como NO.
+\item \textbf{Sugerido por grupo} (1 PTAR nueva): una PTAR
+sin coincidencia de nombre cuyo establecimiento sugerido \emph{ya es} el usuario aceptado de
+otra PTAR del mismo usuario (complejo). Se junta con el registro existente; no se crea un
+establecimiento nuevo.
+\end{enumerate}
+Al final se excluyen los pares con más de 3 km entre la PTAR y el
+establecimiento (7 pares; tabla~\ref{tab:excl}): a esa distancia el
+establecimiento es otra sede o las coordenadas del inventario están mal.
+\input{tablas_tex/excluidos}
+
+Unidades de conteo: \emph{PTAR} (filas), \emph{usuarios} (\texttt{id\_usuario}, agrupa
+registros del mismo dueño) y \emph{establecimientos} (\texttt{denue\_ID} distintos;
+9 PTAR comparten establecimiento con otra).
+
+\subsection{Variables del análisis}
+\begin{description}
+\item[SCIAN por nivel.] Código de la clase del establecimiento DENUE truncado a 6, 5, 4, 3 y 2
+dígitos. Los nombres de 4, 3 y 2 dígitos son los del SCIAN; para 5 dígitos no hay catálogo local
+y se nombran por sus clases presentes.
+\item[Tipo de tratamiento.] El texto libre \texttt{PROCESO DE TRATAMIENTO}
+(35 variantes) se agrupa por palabras clave:
+biológico (lodos activados, anaerobio, reactor, biodiscos, biofiltros\ldots), fisicoquímico
+(floculación, coagulación, neutralización, oxidación, filtración\ldots), combinado (biológico +
+otro proceso, o ``dual''), físico/primario (sedimentación, cribado, fosa séptica, trampa de
+grasas) y otro.
+\item[Tratamiento dominante.] Categoría más frecuente entre las PTAR del grupo con proceso
+especificado; el porcentaje es sobre esas PTAR. Los empates se muestran como ``A / B''.
+\item[Uso de capacidad.] $100\times$ gasto de operación / gasto instalado. Se marca cuando ambos
+gastos son iguales (probable copia del dato) o cuando operación $>$ instalado (error).
+\item[Distancia.] Línea recta (haversine) entre la PTAR y el establecimiento DENUE.
+\item[Porcentaje de la industria.] Establecimientos con PTAR en la base / establecimientos
+DENUE del mismo código en la cuenca. Se da también contra los establecimientos de 51 o más
+personas, porque casi todos los del DENUE son micro (0--5 personas) y el porcentaje contra el
+total sale muy bajo.
+\item[Concentración espacial] (solo clase de 6 dígitos con 3+ PTAR). Distancia estándar de sus
+PTAR alrededor del centro medio comparada con la de todos los establecimientos DENUE de la misma
+clase en la cuenca (silueta CONAGUA). Razón $<0.5$: concentrada respecto a su industria;
+$0.5$--$1$: dispersión parecida; $>1$: más dispersa.
+\end{description}
+
+\subsection{Códigos de color}
+Los colores son fijos en todo el informe. La industria se codifica con dos canales para no pasar
+de 8 colores: \textbf{forma = sector} (círculo 31, cuadrado 32, triángulo 33) y \textbf{color =
+subsector dentro de su sector}. ``No especificado'' siempre es gris.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g01_codigos_color}
+\caption{Códigos de color y forma.}\label{fig:g01_codigos_color}
+\end{figure}
+
+
+\subsection{Reproducibilidad}
+Scripts en \texttt{scripts/analisis\_pares/}, en orden: \texttt{01\_base\_pares.py} (base),
+\texttt{02\_tablas\_scian.py} (tablas en \texttt{outputs/02\_analisis\_pares/tablas/}),
+\texttt{03\_mapas.py} y \texttt{04\_graficas.py} (figuras en
+\texttt{outputs/02\_analisis\_pares/figuras/}), \texttt{05\_eda\_nivel\_optimo.py} (EDA de
+la sección~\ref{sec:eda}) y \texttt{06\_informe\_latex.py} (este documento). Si cambia la
+validación de las secciones 1 o 2, basta con volver a correr los seis.
+
+%% ======================================================================
+\section{Panorama general}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{m01_pares_cuenca}
+\caption{Las 112 PTAR y su usuario DENUE en toda la cuenca. Forma = sector, color = subsector; línea = par PTAR--usuario.}\label{fig:m01_pares_cuenca}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{m01b_pares_zoom}
+\caption{Acercamiento a la zona con más PTAR (9 km).}\label{fig:m01b_pares_zoom}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{m01c_pares_zoom_nucleo}
+\caption{Núcleo más denso (2 km). Las líneas que salen del cuadro van a usuarios lejanos.}\label{fig:m01c_pares_zoom_nucleo}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{m03_tratamiento}
+\caption{Tipo de tratamiento de cada PTAR.}\label{fig:m03_tratamiento}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{m06_nivel}
+\caption{Nivel de tratamiento de cada PTAR.}\label{fig:m06_nivel}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\textwidth]{g10_heatmap_tipo_nivel}
+\caption{Tipo contra nivel de tratamiento.}\label{fig:g10_heatmap_tipo_nivel}
+\end{figure}
+
+\subsection{Capacidad: cuánta agua tratan}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g15_gasto_tipo_subsector}
+\caption{Gasto instalado por subsector y tipo de tratamiento.}\label{fig:g15_gasto_tipo_subsector}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{m07_capacidad}
+\caption{Gasto instalado (tamaño) y uso de capacidad (color).}\label{fig:m07_capacidad}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g14_capacidad}
+\caption{Gasto instalado contra gasto de operación. 79 de 112 PTAR reportan el mismo valor en ambos.}\label{fig:g14_capacidad}
+\end{figure}
+
+\subsection{Distancia PTAR--establecimiento}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{m08_distancia}
+\caption{Pares por método de asignación; grosor de línea proporcional a la distancia (tope 10 km).}\label{fig:m08_distancia}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g13_distancia_subsector}
+\caption{¿Qué tan lejos está cada PTAR del establecimiento que potencialmente trata?}\label{fig:g13_distancia_subsector}
+\end{figure}
+
+\input{tablas_tex/lejos}
+
+
+%% ======================================================================
+\section{Sector SCIAN (2 dígitos)}
+Los tres sectores son manufactura (el SCIAN la divide en 31, 32 y 33); por eso este nivel es
+sobre todo un agregado. La comparación útil está en los subsectores.
+\begin{landscape}
+\input{tablas_tex/resumen_scian2}
+\end{landscape}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{g02_pasteles_sector}
+\caption{Tipo y nivel de tratamiento por sector.}\label{fig:g02_pasteles_sector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{m04_tratamiento_por_sector}
+\caption{Tipo de tratamiento en el mapa, un panel por sector.}\label{fig:m04_tratamiento_por_sector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{m06b_nivel_por_sector}
+\caption{Nivel de tratamiento en el mapa, un panel por sector.}\label{fig:m06b_nivel_por_sector}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{m02b_sector_31}
+\caption{Sector 31: Manufacturas 31: alimentos, bebidas, textil y vestido. Etiqueta = clase SCIAN.}\label{fig:m02b_sector_31}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{m02b_sector_32}
+\caption{Sector 32: Manufacturas 32: papel, química, plástico, minerales no metálicos. Etiqueta = clase SCIAN.}\label{fig:m02b_sector_32}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{m02b_sector_33}
+\caption{Sector 33: Manufacturas 33: metales, maquinaria, equipo, transporte, otras. Etiqueta = clase SCIAN.}\label{fig:m02b_sector_33}
+\end{figure}
+
+
+%% ======================================================================
+\section{Subsector SCIAN (3 dígitos)}
+\begin{landscape}
+\input{tablas_tex/resumen_scian3}
+\end{landscape}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{m02_subsector}
+\caption{PTAR por subsector de su usuario.}\label{fig:m02_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g07_heatmap_tipo_subsector}
+\caption{PTAR por subsector y tipo de tratamiento.}\label{fig:g07_heatmap_tipo_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{g07b_heatmap_nivel_subsector}
+\caption{PTAR por subsector y nivel de tratamiento.}\label{fig:g07b_heatmap_nivel_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g03_pasteles_tipo_subsector}
+\caption{Tipo de tratamiento por subsector.}\label{fig:g03_pasteles_tipo_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g04_pasteles_nivel_subsector}
+\caption{Nivel de tratamiento por subsector.}\label{fig:g04_pasteles_nivel_subsector}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{m05_tratamiento_por_subsector}
+\caption{Tipo de tratamiento en el mapa, un panel por subsector.}\label{fig:m05_tratamiento_por_subsector}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g12_pct_industria}
+\caption{Parte de cada industria de la cuenca que representan los usuarios con PTAR.}\label{fig:g12_pct_industria}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g11_heatmap_subsector_municipio}
+\caption{Dónde están: PTAR por subsector y municipio.}\label{fig:g11_heatmap_subsector_municipio}
+\end{figure}
+
+
+%% ======================================================================
+\section{Rama SCIAN (4 dígitos)}
+\begin{landscape}
+\input{tablas_tex/resumen_scian4}
+\end{landscape}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{g08_heatmap_tipo_rama}
+\caption{PTAR por rama y tipo de tratamiento.}\label{fig:g08_heatmap_tipo_rama}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g05_pasteles_tipo_rama}
+\caption{Tipo de tratamiento por rama (ramas con 2+ PTAR).}\label{fig:g05_pasteles_tipo_rama}
+\end{figure}
+
+
+%% ======================================================================
+\section{Subrama SCIAN (5 dígitos)}
+\begin{landscape}
+\input{tablas_tex/resumen_scian5}
+\end{landscape}
+
+
+%% ======================================================================
+\section{Clase SCIAN (6 dígitos)}
+A este nivel 37 de las 62 clases tienen una sola
+PTAR, así que se describe cada planta (fichas) y solo se miden dominancia y concentración donde
+hay al menos 2 o 3 PTAR.
+\begin{landscape}
+\input{tablas_tex/resumen_scian6}
+\end{landscape}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{g09_heatmap_tipo_clase}
+\caption{PTAR por clase SCIAN y tipo de tratamiento (todas las clases).}\label{fig:g09_heatmap_tipo_clase}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{g06_pasteles_tipo_clase}
+\caption{Tipo de tratamiento por clase (clases con 2+ PTAR).}\label{fig:g06_pasteles_tipo_clase}
+\end{figure}
+
+\begin{landscape}
+\subsection{Concentración espacial en la cuenca}
+\input{tablas_tex/concentracion}
+\end{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{m09_concentracion_clase6}
+\caption{Clases con 3+ PTAR: sus PTAR, los establecimientos DENUE de la clase y las distancias estándar.}\label{fig:m09_concentracion_clase6}
+\end{figure}
+
+\begin{landscape}
+\subsection{Fichas por clase}
+\input{tablas_tex/fichas_clase}
+\end{landscape}
+
+%% ======================================================================
+\section{EDA a fondo en el nivel que mejor describe}\label{sec:eda}
+\subsection{¿Qué nivel SCIAN describe mejor el tratamiento?}
+Un nivel más fino siempre ``explica'' más, porque con grupos de una sola PTAR cada grupo es
+perfectamente homogéneo. Para comparar niveles de forma justa se usan tres medidas para el tipo
+de tratamiento, el nivel de tratamiento y el cuerpo receptor (cuadro~\ref{tab:eda_nivel}):
+\begin{description}
+\item[U corregido.] Coeficiente de incertidumbre $U(Y|\mathrm{SCIAN})$ (fracción de la entropía de $Y$
+que explica el código) menos el que daría un agrupamiento al azar con los mismos tamaños de grupo
+(999 permutaciones), escalado: $(U-U_{azar})/(1-U_{azar})$.
+\item[Acierto dejando una fuera.] Se predice cada PTAR con la categoría más común de las
+\emph{otras} PTAR de su grupo (si está sola, con el nivel superior) y se compara con predecir
+siempre la categoría más común.
+\item[Cobertura.] Porcentaje de PTAR en grupos de 3 o más; sin eso no hay grupos que describir.
+\end{description}
+\textbf{Regla:} el nivel óptimo es el de mayor U corregido promedio entre los niveles con
+cobertura $\ge$ 80\%. Resultado: \textbf{subsector (3 dígitos)}. A este nivel el
+SCIAN explica el tipo (U corr. 0.12,
+p = 0.006) y el nivel de tratamiento
+(U corr. 0.14,
+p = 0.005) más allá del azar, con
+94\% de las PTAR en grupos
+describibles. A 6 dígitos el U corregido es más alto
+(0.28 para el tipo): las PTAR de la misma
+clase exacta sí tratan parecido, pero solo
+33\% de las PTAR están en
+clases con 3+ plantas. El \textbf{cuerpo receptor no depende de la industria} en ningún nivel
+(p $\ge$ 0.16): a dónde descarga
+una planta depende de dónde está, no de qué produce.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{e01_nivel_optimo}
+\caption{Comparación de niveles SCIAN. Sombreado: nivel elegido.}\label{fig:e01_nivel_optimo}
+\end{figure}
+
+\input{tablas_tex/eda_nivel}
+
+
+\subsection{Qué variables van juntas}
+Asociaciones significativas (p $<$ 0.05), de mayor a menor:
+Grupo SCIAN (3 díg.) -- Sector (V = 0.94); Nivel -- Tipo (V = 0.85); Grupo SCIAN (3 díg.) -- Nivel (V = 0.37); Grupo SCIAN (3 díg.) -- Gasto instalado (terciles) (V = 0.30); Gasto instalado (terciles) -- Receptor (V = 0.30); Sector -- Tipo (V = 0.28); Nivel -- Sector (V = 0.27); Grupo SCIAN (3 díg.) -- Tamaño (personal) (V = 0.24); Tamaño (personal) -- Tipo (V = 0.22).
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{e02_asociaciones}
+\caption{Matriz de asociación entre variables.}\label{fig:e02_asociaciones}
+\end{figure}
+
+\input{tablas_tex/eda_asoc}
+
+
+\subsection{Cruces en el nivel óptimo}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{e03_grupo_receptor}
+\caption{A dónde descarga cada industria.}\label{fig:e03_grupo_receptor}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{e04_grupo_tamano}
+\caption{Tamaño de los establecimientos por industria.}\label{fig:e04_grupo_tamano}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{e05_tipo_receptor}
+\caption{A dónde descarga cada tipo de tratamiento.}\label{fig:e05_tipo_receptor}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\textwidth]{e06_tipo_tamano}
+\caption{Tipo de tratamiento según tamaño del establecimiento.}\label{fig:e06_tipo_tamano}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{e07_nivel_receptor}
+\caption{Nivel de tratamiento según cuerpo receptor.}\label{fig:e07_nivel_receptor}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{e08_gasto_y_atoyac_grupo}
+\caption{Gasto instalado y distancia al río Atoyac por industria.}\label{fig:e08_gasto_y_atoyac_grupo}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{e09_gasto_tipo_nivel}
+\caption{Gasto instalado según tipo y nivel de tratamiento.}\label{fig:e09_gasto_tipo_nivel}
+\end{figure}
+
+
+\begin{landscape}
+\subsection{Perfil de cada industria}
+\input{tablas_tex/eda_perfiles}
+
+\end{landscape}
+\input{tablas_tex/eda_dentro}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_325}
+\caption{Perfil de 325 Química: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_325}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_327}
+\caption{Perfil de 327 Minerales no metálicos: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_327}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_336}
+\caption{Perfil de 336 Equipo de transporte: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_336}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_313}
+\caption{Perfil de 313 Insumos y acabados textiles: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_313}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_311}
+\caption{Perfil de 311 Industria alimentaria: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_311}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_312}
+\caption{Perfil de 312 Bebidas y tabaco: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_312}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_332}
+\caption{Perfil de 332 Productos metálicos: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_332}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_326}
+\caption{Perfil de 326 Plástico y hule: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_326}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_331}
+\caption{Perfil de 331 Metálicas básicas: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_331}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_322}
+\caption{Perfil de 322 Papel: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_322}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{e10_perfil_339}
+\caption{Perfil de 339 Otras manufacturas: ubicación, tipo, nivel, receptor, tamaño, clases y cada PTAR.}\label{fig:e10_perfil_339}
+\end{figure}
+
+
+\section{Problemas y limitaciones}
+\begin{itemize}
+\item \textbf{Granularidad.} A 6 dígitos casi todas las clases tienen 1 PTAR: los porcentajes y
+el ``dominante'' de una clase con 1 o 2 plantas no son estadística, solo describen esas plantas.
+\item \textbf{Uso de capacidad.} 79 de 112 PTAR tienen operación = instalado
+(probable copia del dato en el inventario); el uso agregado de las tablas está inflado por eso.
+\item \textbf{Proceso no especificado.} 13 PTAR no dicen su proceso
+y 9 no dicen su nivel.
+\item \textbf{Pares lejanos.} Se excluyeron 7 pares a más de 3 km; aun
+así 11 pares quedan entre 1 y 3 km (otra entrada del predio o
+coordenadas imprecisas).
+\item \textbf{Pocas PTAR por grupo.} Con 112 PTAR, las pruebas por permutación tienen
+poca potencia: una asociación no significativa no prueba que no exista.
+\item \textbf{Establecimientos compartidos.} 9 PTAR comparten establecimiento DENUE
+con otra (complejos y multisedes); por eso los conteos de PTAR y de establecimientos difieren.
+\item \textbf{Denominador de la industria.} El DENUE cuenta unidades económicas, no plantas
+que descargan; el porcentaje contra establecimientos de 51+ personas es el más comparable.
+\item \textbf{Inventario 2019 contra DENUE actual.} Algunos usuarios pudieron cambiar de
+actividad o razón social.
+\end{itemize}
+
+\appendix
+\section{Diccionario de la base de pares}\label{anexo:dic}
+\input{tablas_tex/diccionario}
+
+\end{document}

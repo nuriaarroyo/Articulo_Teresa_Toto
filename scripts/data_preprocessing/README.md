@@ -11,6 +11,7 @@ Todos los scripts encuentran la raíz del proyecto por sí solos (buscan `data/0
 | `00_excel_to_csv.py` | Exporta cada hoja de un Excel a su propio CSV. Si una hoja tiene filtro, guarda también la versión `(filtered)` y describe el filtro en `_filters.txt`. | `data/teresa_excel/Libro1.xlsx` (o el Excel que se le pase como argumento) | `data/exctract_libro1/*.csv`, `data/exctract_libro1/_filters.txt` |
 | `01_filtro_gepgrafico_scian.py` | Filtra cada descarga del DENUE a la cuenca y, según el tipo de carpeta, por los SCIAN del estudio. Además revisa que las descargas estén completas. | `data/00_raw/denue_*/*.csv`, `data/00_raw/cuenca_atoyac/capas_gpkg/caaresa_cuenca_alto_atoyac_21_reg_a.gpkg`, `…/caaresa_division_municipal_20_mun_a.gpkg` | `data/01_porcessed/filtro_geografico/<carpeta>.csv`, `outputs/00_denue_geographic_filter/<carpeta>.html` (mapa), `…/verificacion_scian.csv`, `…/cobertura_municipios.csv` |
 | `02_mapas_filtro_geo_y_scian.py` | **Vacío.** Los mapas los genera el 01. | — | — |
+| `mapas_utils.py` | Módulo compartido, no se corre solo. Dibuja la base de los mapas (cuenca y municipios), la barra de escala y la flecha de norte, y guarda en HTML y PNG. También lo usa `scripts/denue/04_mapas_tablas_cruce.py`. | — | — |
 
 ## 01_filtro_gepgrafico_scian.py en detalle
 
@@ -40,7 +41,7 @@ Se guarda en `data/00_raw/denue_<estado>_<sectores>/`, con el CSV de INEGI dentr
 
 ## Orden de ejecución
 
-```
+```bash
 python scripts/data_preprocessing/00_excel_to_csv.py data/teresa_excel/Libro1.xlsx -o data/exctract_libro1
 python scripts/data_preprocessing/01_filtro_gepgrafico_scian.py
 # continúa en scripts/denue/

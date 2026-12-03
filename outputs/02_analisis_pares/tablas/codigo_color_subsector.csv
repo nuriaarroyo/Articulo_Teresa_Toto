@@ -1,0 +1,16 @@
+﻿subsector,nombre,sector,forma,color
+311,Industria alimentaria,31,círculo,#2a78d6
+312,Bebidas y tabaco,31,círculo,#eb6834
+313,Insumos y acabados textiles,31,círculo,#1baf7a
+315,Prendas de vestir,31,círculo,#eda100
+322,Papel,32,cuadrado,#2a78d6
+325,Química,32,cuadrado,#eb6834
+326,Plástico y hule,32,cuadrado,#1baf7a
+327,Minerales no metálicos,32,cuadrado,#eda100
+331,Metálicas básicas,33,triángulo,#2a78d6
+332,Productos metálicos,33,triángulo,#eb6834
+333,Maquinaria y equipo,33,triángulo,#1baf7a
+335,Equipo eléctrico,33,triángulo,#eda100
+336,Equipo de transporte,33,triángulo,#e87ba4
+337,Muebles,33,triángulo,#008300
+339,Otras manufacturas,33,triángulo,#6250d6
